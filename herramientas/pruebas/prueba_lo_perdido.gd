@@ -34,9 +34,9 @@ func _cuentas() -> void:
 	Partida.monedas = 30
 	Partida.dejar_mochila("sala_b", Vector2(5.0, 5.0))
 	_caso("morir otra vez con monedas la reemplaza y la anterior se pierde", str(Partida.mochila.get("sala")) == "sala_b" and Partida.monto_mochila() == 30)
-	Partida.guardar(Partida.RUTA_PRUEBAS)
+	Partida.guardar(Partida.ruta_guardado)
 	Partida.reiniciar()
-	var leida: Guardado.Resultado = Guardado.cargar(Partida.RUTA_PRUEBAS)
+	var leida: Guardado.Resultado = Guardado.cargar(Partida.ruta_guardado)
 	Partida.desde_diccionario(leida.partida)
 	_caso("el guardado la lleva y el monto vuelve como numero", str(Partida.mochila.get("sala")) == "sala_b" and Partida.monto_mochila() == 30)
 	var bolsa: BolsaPreguntas = load(BOLSA_PRUEBA) as BolsaPreguntas
@@ -47,7 +47,7 @@ func _cuentas() -> void:
 	Partida.reiniciar()
 
 
-# Morir de verdad en el pincho: la mochila queda en el ultimo punto seguro y el autoguardado de la muerte ya la lleva.
+# Morir en el aire, lejos del punto seguro: la mochila queda en el ultimo punto seguro y el autoguardado de la muerte ya la lleva.
 func _morir_en_la_sala() -> void:
 	Partida.reiniciar()
 	var sala: Sala = (load(SALA) as PackedScene).instantiate() as Sala
@@ -59,9 +59,11 @@ func _morir_en_la_sala() -> void:
 	jugador.velocity = Vector2.ZERO
 	await _esperar(40)
 	var seguro: Vector2 = jugador.ultimo_punto_seguro()
+	# Muere en el aire, lejos del punto seguro: si muriera parado en el, los dos serian el mismo punto.
+	_poner(jugador, Vector2(1700.0, 400.0))
 	jugador.recibir_dano(1, 0.0, true)
 	await get_tree().physics_frame
-	var guardada: Guardado.Resultado = Guardado.cargar(Partida.RUTA_PRUEBAS)
+	var guardada: Guardado.Resultado = Guardado.cargar(Partida.ruta_guardado)
 	var en_archivo: Dictionary = guardada.partida.get("mochila", {}) if guardada.estado == Guardado.Estado.VALIDA else {}
 	_caso("morir deja la mochila en el ultimo punto seguro y las monedas en 0", jugador.muerto and Partida.monedas == 0 and str(Partida.mochila.get("sala")) == sala.clave() and Vector2(Partida.mochila["x"] as float, Partida.mochila["y"] as float).is_equal_approx(seguro) and seguro.distance_to(Vector2(1300.0, 680.0)) < 2.0)
 	_caso("el autoguardado de la muerte ya la lleva", (en_archivo.get("monto", 0.0) as float) == 120.0)

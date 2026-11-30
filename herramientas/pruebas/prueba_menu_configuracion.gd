@@ -37,7 +37,46 @@ func _ready() -> void:
 	var lista: Control = config.get_node(^"Lista") as Control
 	var confirmar: Control = menu.get_node(^"Confirmar") as Control
 	_caso("al entrar, Configuracion esta oculta", centro.visible and not config.visible)
+	var boton_control: InputEventJoypadButton = InputEventJoypadButton.new()
+	boton_control.pressed = true
+	var toque: InputEventScreenTouch = InputEventScreenTouch.new()
+	toque.pressed = true
+	_probar_foco(menu, centro, config, lista, boton_control, toque)
+	await _probar_icono_de_volver(config, boton_control, toque)
+	_probar_ultima_entrada(boton_control, toque)
+	var zona: Button = menu.get_node(^"Centro/Opciones/ZonaPruebas") as Button
+	_caso("sin el modo desarrollador el menu no muestra la zona de pruebas", not zona.visible)
+	await _probar_editor(menu, config, confirmar)
+	await _probar_mando(menu, config, lista)
+	var modo: BotonValor = config.get_node(NodePath(GRUPOS + "Desarrollo/ModoDesarrollador")) as BotonValor
+	_probar_modo_desarrollador(menu, centro, config, modo, zona)
+	_probar_vibracion_y_temblor(config)
+	await _probar_rendimiento(config, lista, modo)
+	_probar_audio_barras(config, lista)
+	_probar_audio_altavoz(menu, config, lista)
+	_probar_brillo_barra(config, lista)
+	_probar_brillo_foto(menu, config, lista)
+	_probar_creditos(menu, config, lista)
+	_probar_salida(menu, centro, config, confirmar)
+	_probar_vuelta_de_la_zona()
+	_probar_columnas()
+	await _probar_aviso_toques(menu)
 
+	if FileAccess.file_exists(RUTA_PRUEBA):
+		DirAccess.remove_absolute(RUTA_PRUEBA)
+	Ajustes.disposicion = DisposicionControles.por_omision()
+	Ajustes.modo_desarrollador = modo_real
+	Ajustes.volumen = volumen_real
+	Ajustes.volumen_musica = musica_real
+	Ajustes.volumen_efectos = efectos_real
+	Ajustes.brillo = brillo_real
+	Ajustes.aplicar_volumen()
+	Mando.aplicar(mando_real)
+	_resumen()
+
+
+func _probar_foco(menu: Control, centro: Control, config: Configuracion, lista: Control,
+		boton_control: InputEventJoypadButton, toque: InputEventScreenTouch) -> void:
 	(menu.get_node(^"Centro/Opciones/Configuracion") as Button).pressed.emit()
 	_caso("Configuracion abre su lista en lugar del menu", config.visible and lista.visible and not centro.visible)
 	# Si lo ultimo que se uso no fue un control ni el teclado (UltimaEntrada), el foco esta en Audio pero no se dibuja;
@@ -48,16 +87,15 @@ func _ready() -> void:
 	var con_foco: Control = get_viewport().gui_get_focus_owner()
 	_caso("la primera flecha dibuja el foco", con_foco != null and con_foco.has_focus(true))
 	# Lo ultimo que se uso decide: tras un boton del control el foco se dibuja aunque antes se tocara con el dedo.
-	var boton_control: InputEventJoypadButton = InputEventJoypadButton.new()
-	boton_control.pressed = true
 	UltimaEntrada.anotar(boton_control)
 	Tema.dar_foco(audio)
 	_caso("tras usar el control, el menu dibuja el foco", audio.has_focus(true))
-	var toque: InputEventScreenTouch = InputEventScreenTouch.new()
-	toque.pressed = true
 	UltimaEntrada.anotar(toque)
 	Tema.dar_foco(audio)
 	_caso("tras tocar con el dedo, aunque haya control, el foco no se dibuja", audio.has_focus() and not audio.has_focus(true))
+
+
+func _probar_icono_de_volver(config: Configuracion, boton_control: InputEventJoypadButton, toque: InputEventScreenTouch) -> void:
 	# El boton del control junto a Volver: se ve tras usar el control y se quita tras un toque (con su hueco).
 	var volver_lista: Button = config.get_node(^"Lista/Arriba/Volver") as Button
 	var icono_volver: IconoBoton = volver_lista.get_node(^"Icono") as IconoBoton
@@ -67,6 +105,9 @@ func _ready() -> void:
 	UltimaEntrada.anotar(toque)
 	await _esperar_cuadros(2)
 	_caso("tras un toque, Volver queda solo con su texto", not icono_volver.visible and volver_lista.icon == null)
+
+
+func _probar_ultima_entrada(boton_control: InputEventJoypadButton, toque: InputEventScreenTouch) -> void:
 	var stick: InputEventJoypadMotion = InputEventJoypadMotion.new()
 	stick.axis_value = 0.2
 	UltimaEntrada.anotar(stick)
@@ -88,8 +129,9 @@ func _ready() -> void:
 	clic.device = 0
 	UltimaEntrada.anotar(clic, false)
 	_caso("fuera de Android un clic de raton apaga el foco", not UltimaEntrada.con_control())
-	var zona: Button = menu.get_node(^"Centro/Opciones/ZonaPruebas") as Button
-	_caso("sin el modo desarrollador el menu no muestra la zona de pruebas", not zona.visible)
+
+
+func _probar_editor(menu: Control, config: Configuracion, confirmar: Control) -> void:
 	_boton(config, "Controles").pressed.emit()
 	var editor: EditorControles = menu.get("editor") as EditorControles
 	_caso("Botones tactiles abre el editor", editor != null and ControlesTactiles.editando and not config.visible)
@@ -116,6 +158,8 @@ func _ready() -> void:
 	_caso("Listo desde el menu deja la disposicion nueva en Ajustes", not Ajustes.disposicion.igual_a(DisposicionControles.por_omision()))
 	_caso("y vuelve a Configuracion", config.visible and menu.get("editor") == null)
 
+
+func _probar_mando(menu: Control, config: Configuracion, lista: Control) -> void:
 	# Botones del control: reasignar intercambia con la accion que tenia el boton.
 	_boton(config, "Mando").pressed.emit()
 	var panel_mando: Control = config.get_node(^"PanelMando") as Control
@@ -129,6 +173,13 @@ func _ready() -> void:
 	_caso("el aviso del control se recalcula al conectar o desconectar uno", (config.get_node(^"PanelMando/SinControl") as Label).visible == Input.get_connected_joypads().is_empty())
 	var saltar: int = Mando.boton_de(&"saltar")
 	var atacar: int = Mando.boton_de(&"atacar")
+	await _probar_intercambio(config, panel_mando, saltar, atacar)
+	await _probar_botones_al_asignar(config, panel_mando)
+	_probar_asignacion_invalida(saltar, atacar)
+	await _probar_salir_del_mando(menu, config, lista, panel_mando, saltar, atacar)
+
+
+func _probar_intercambio(config: Configuracion, panel_mando: Control, saltar: int, atacar: int) -> void:
 	await _usar(true)
 	var dibujo_atacar: Dictionary = IconoBoton.dibujo(&"atacar", UltimaEntrada.dispositivo)
 	_tocar_fila(panel_mando, &"saltar")
@@ -145,6 +196,9 @@ func _ready() -> void:
 	_caso("la fila de Saltar dibuja ya el boton que tenia Atacar", icono_saltar != null and icono_saltar.visible and not dibujo_atacar.is_empty() and icono_saltar.dibujo_actual == dibujo_atacar)
 	await _usar(false)
 	_caso("tras un toque la fila de Saltar no dibuja boton", icono_saltar != null and not icono_saltar.visible)
+
+
+func _probar_botones_al_asignar(config: Configuracion, panel_mando: Control) -> void:
 	_tocar_fila(panel_mando, &"saltar")
 	config.recibir_boton(Mando.boton_de(&"saltar"))
 	Input.action_press(&"pausa")
@@ -158,6 +212,9 @@ func _ready() -> void:
 	await _esperar(2)
 	Input.action_release(&"volver")
 	_caso("y tampoco tras el B (volver) con que se asigna", panel_mando.visible and config.visible)
+
+
+func _probar_asignacion_invalida(saltar: int, atacar: int) -> void:
 	Mando.asignar(&"saltar", 999)
 	_caso("un boton fuera de rango no se asigna", Mando.boton_de(&"saltar") == atacar)
 	_caso("impulso e interactuar (ejes) no se reasignan", not Mando.REASIGNABLES.has(&"impulso") and not Mando.REASIGNABLES.has(&"interactuar"))
@@ -166,6 +223,9 @@ func _ready() -> void:
 	_caso("aplicar un archivo con un boton repetido intercambia y descarta lo invalido", Mando.boton_de(&"curar") == saltar and Mando.boton_de(&"atacar") == atacar and Mando.boton_de(&"saltar") != saltar)
 	Mando.aplicar({"mochila": float(saltar)})
 	_caso("unos ajustes viejos con el boton de mochila se lo dan a inventario", Mando.boton_de(&"inventario") == saltar and not InputMap.has_action(&"mochila"))
+
+
+func _probar_salir_del_mando(menu: Control, config: Configuracion, lista: Control, panel_mando: Control, saltar: int, atacar: int) -> void:
 	_tocar_fila(panel_mando, &"curar")
 	menu.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
 	_caso("Atras mientras espera un boton cancela la espera y sigue en el panel", config.esperando.is_empty() and panel_mando.visible)
@@ -179,8 +239,9 @@ func _ready() -> void:
 	Input.action_release(&"volver")
 	_caso("B (volver) en el panel del control vuelve a la lista, como Atras", lista.visible and not panel_mando.visible)
 
+
+func _probar_modo_desarrollador(menu: Control, centro: Control, config: Configuracion, modo: BotonValor, zona: Button) -> void:
 	# Modo desarrollador: al volver al menu, este muestra la zona de pruebas; se recuerda.
-	var modo: BotonValor = config.get_node(NodePath(GRUPOS + "Desarrollo/ModoDesarrollador")) as BotonValor
 	_caso("las opciones de si o no son botones con pastilla, sin interruptor", modo != null and not modo.toggle_mode and modo.valor == "No" and modo.estilo == BotonValor.Estilo.NO)
 	modo.pressed.emit()
 	_caso("tocar el boton cambia el valor y la pastilla queda en Si", Ajustes.modo_desarrollador and modo.valor == "Sí" and modo.estilo == BotonValor.Estilo.SI)
@@ -191,6 +252,8 @@ func _ready() -> void:
 	Ajustes.cargar(RUTA_PRUEBA)
 	_caso("el modo desarrollador se recuerda", Ajustes.modo_desarrollador)
 
+
+func _probar_vibracion_y_temblor(config: Configuracion) -> void:
 	# Vibracion y temblor.
 	var vibracion_real: bool = Ajustes.vibracion
 	var temblor_real: bool = Ajustes.temblor
@@ -206,8 +269,21 @@ func _ready() -> void:
 	Ajustes.vibracion = vibracion_real
 	Ajustes.temblor = temblor_real
 
-	# Recursos: cada toque pasa al siguiente y se guarda.
+
+# Recursos, FPS, Avanzado y luces: cada tramo deja Ajustes.recursos en lo suyo; al final vuelve el real.
+func _probar_rendimiento(config: Configuracion, lista: Control, modo: BotonValor) -> void:
 	var recursos_real: String = Ajustes.recursos
+	var aviso_de_recursos: Label = config.get_node(^"PanelAvanzado/AvisoRecursos") as Label
+	_probar_recursos(config, modo, aviso_de_recursos)
+	_probar_fps(config)
+	_probar_avanzado(config, lista)
+	_probar_luces_y_pruebas(config, modo, aviso_de_recursos)
+	Ajustes.recursos = recursos_real
+	await _esperar(3)
+
+
+func _probar_recursos(config: Configuracion, modo: BotonValor, aviso_de_recursos: Label) -> void:
+	# Recursos: cada toque pasa al siguiente y se guarda.
 	var recursos: BotonValor = config.get_node(NodePath(GRUPOS + "Rendimiento/Recursos")) as BotonValor
 	Ajustes.recursos = Recursos.AUTO
 	var vistos: PackedStringArray = []
@@ -218,7 +294,6 @@ func _ready() -> void:
 		vistos.append(Ajustes.recursos)
 	_caso("cada toque de Recursos pasa al siguiente y se guarda: bajo, alto y auto", vistos == PackedStringArray([Recursos.BAJO, Recursos.ALTO, Recursos.AUTO]))
 	_caso("en auto la pastilla dice lo que se eligio", Configuracion.nombre_recursos(Recursos.AUTO, true) == "Auto (bajo)" and Configuracion.nombre_recursos(Recursos.ALTO, true) == "Alto")
-	var aviso_de_recursos: Label = config.get_node(^"PanelAvanzado/AvisoRecursos") as Label
 	_caso("desde el menu Recursos no esta bloqueado ni avisa", not recursos.bloqueado and not aviso_de_recursos.text.contains(Configuracion.AVISO_RECURSOS_EN_PARTIDA))
 	config.en_partida = true
 	config.abrir()
@@ -230,6 +305,9 @@ func _ready() -> void:
 	_caso("en la partida aparece Desarrollador", modo.visible)
 	config.en_partida = false
 	config.abrir()
+
+
+func _probar_fps(config: Configuracion) -> void:
 	# FPS: solo con Recursos en alto y pantalla rapida; el refresco se fija aqui porque sin pantalla no hay.
 	var fps_real: int = Ajustes.fps
 	var fps: BotonValor = config.get_node(NodePath(GRUPOS + "Rendimiento/Fps")) as BotonValor
@@ -257,6 +335,8 @@ func _ready() -> void:
 	config.refresco = -1.0
 	config.abrir()
 
+
+func _probar_avanzado(config: Configuracion, lista: Control) -> void:
 	# Avanzado: se abre desde la lista y Volver regresa con el foco en Avanzado.
 	var avanzado: BotonValor = _boton(config, "Avanzado") as BotonValor
 	var panel_avanzado: Control = config.get_node(^"PanelAvanzado") as Control
@@ -264,6 +344,9 @@ func _ready() -> void:
 	_caso("Avanzado es un enlace y abre su panel", avanzado.estilo == BotonValor.Estilo.ENLACE and panel_avanzado.visible and not lista.visible)
 	config.atras()
 	_caso("Atras en Avanzado vuelve a la lista", lista.visible and not panel_avanzado.visible)
+
+
+func _probar_luces_y_pruebas(config: Configuracion, modo: BotonValor, aviso_de_recursos: Label) -> void:
 	# Luces 2D: en bajo se ven bloqueadas en No y avisan solo al tocarlas; en alto cambian, avisan al bus y se guardan.
 	var luces_real: bool = Ajustes.luces_avanzadas
 	var niebla_real: bool = Ajustes.niebla
@@ -297,9 +380,9 @@ func _ready() -> void:
 	Eventos.ajuste_cambiado.disconnect(anotar)
 	Ajustes.luces_avanzadas = luces_real
 	Ajustes.niebla = niebla_real
-	Ajustes.recursos = recursos_real
-	await _esperar(3)
 
+
+func _probar_audio_barras(config: Configuracion, lista: Control) -> void:
 	# Audio: un panel con tres barras anchas, cada una en su ajuste y en su bus, con altavoz.
 	# En 0 la barra no cambia al abrir y no avisa: el porcentaje lo escribe el panel.
 	Ajustes.volumen = 0.0
@@ -330,6 +413,11 @@ func _ready() -> void:
 	_tecla(&"ui_left")
 	_caso("con teclado o control, izquierda y derecha mueven la barra de 10 en 10", is_equal_approx(general.value, 50.0))
 	general.value = 40.0
+
+
+# Sigue con el panel de audio abierto y los volumenes que dejo _probar_audio_barras.
+func _probar_audio_altavoz(menu: Control, config: Configuracion, lista: Control) -> void:
+	var panel_audio: Control = config.get_node(^"PanelAudio") as Control
 	var altavoz: Button = config.get_node(^"PanelAudio/Desplazable/Centro/Filas/Musica/Silencio") as Button
 	altavoz.pressed.emit()
 	Ajustes.volumen_musica = 1.0
@@ -355,6 +443,8 @@ func _ready() -> void:
 	_caso("silenciada arrastrando a 0, el altavoz la sube a la mitad", is_equal_approx(_barra_audio(config, "Efectos").value, Configuracion.VOLUMEN_AL_QUITAR_SILENCIO))
 	menu.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
 
+
+func _probar_brillo_barra(config: Configuracion, lista: Control) -> void:
 	# Brillo: su pantalla, con la escena y la barra.
 	var brillo: BotonValor = _boton(config, "Brillo") as BotonValor
 	_caso("Brillo dice su valor y que abre otra pantalla", brillo.valor == "%d %%" % roundi(Ajustes.brillo * 100.0) and brillo.estilo == BotonValor.Estilo.ENLACE)
@@ -385,6 +475,11 @@ func _ready() -> void:
 	_caso("el brillo se guarda al soltar la barra", is_equal_approx(Ajustes.brillo, 1.4))
 	(config.get_node(^"PanelBrillo/Columna/Arriba/Volver") as Button).pressed.emit()
 	_caso("Volver vuelve a la lista con el foco en Brillo y su valor al dia", lista.visible and not panel_brillo.visible and brillo.has_focus() and brillo.valor == "140 %")
+
+
+func _probar_brillo_foto(menu: Control, config: Configuracion, lista: Control) -> void:
+	var brillo: BotonValor = _boton(config, "Brillo") as BotonValor
+	var panel_brillo: Control = config.get_node(^"PanelBrillo") as Control
 	var foto: Image = Image.create_empty(64, 36, false, Image.FORMAT_RGBA8)
 	foto.fill(Color(0.5, 0.5, 0.5))
 	config.foto = foto
@@ -398,6 +493,8 @@ func _ready() -> void:
 	menu.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
 	config.foto = null
 
+
+func _probar_creditos(menu: Control, config: Configuracion, lista: Control) -> void:
 	_boton(config, "Creditos").pressed.emit()
 	_caso("Creditos abre su panel", (config.get_node(^"PanelCreditos") as Control).visible)
 	# No se pulsa: abriria el navegador. Se comprueba que el boton esta a la vista y apunta a la pagina publica.
@@ -412,6 +509,8 @@ func _ready() -> void:
 	menu.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
 	_caso("Atras en Creditos vuelve a la lista", lista.visible)
 
+
+func _probar_salida(menu: Control, centro: Control, config: Configuracion, confirmar: Control) -> void:
 	menu.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
 	_caso("Atras en la lista vuelve al menu", centro.visible and not config.visible and not confirmar.visible)
 	menu.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
@@ -423,6 +522,8 @@ func _ready() -> void:
 	(config.get_node(^"Lista/Arriba/Volver") as Button).pressed.emit()
 	_caso("Volver cierra Configuracion", centro.visible and not config.visible)
 
+
+func _probar_vuelta_de_la_zona() -> void:
 	# Al volver de la zona de pruebas, el menu abre con el foco en su entrada (un nivel atras de la zona), una vez.
 	MenuPrincipal.volver_a_zona = true
 	var otro: Control = ESCENA_MENU.instantiate() as Control
@@ -431,12 +532,16 @@ func _ready() -> void:
 	remove_child(otro)
 	otro.free()
 
+
+func _probar_columnas() -> void:
 	# Columnas segun el ancho util de la vista (720 de alto, de 4:3 a 22:9, menos 2 x 64 de margen).
 	_caso("si el area segura recorta mucho (832) cabe una columna", Configuracion.columnas_para(960.0 - 128.0) == 1)
 	_caso("en la vista de 1280 (4:3 y 16:9) caben dos", Configuracion.columnas_para(1280.0 - 128.0) == 2)
 	_caso("en el S50 (1440) caben tres", Configuracion.columnas_para(1440.0 - 128.0) == 3)
 	_caso("en 22:9 (1760) siguen tres", Configuracion.columnas_para(1760.0 - 128.0) == 3)
 
+
+func _probar_aviso_toques(menu: Control) -> void:
 	# Aviso de pocos toques: sale abajo si Android dice que la pantalla no reconoce 5 toques; si no, no hay aviso.
 	_caso("sin pocos toques (y en PC) no hay aviso", menu.get_node_or_null(^"AvisoToques") == null)
 	Toques.forzar(true)
@@ -457,18 +562,6 @@ func _ready() -> void:
 	remove_child(con_aviso)
 	con_aviso.free()
 	Toques.olvidar()
-
-	if FileAccess.file_exists(RUTA_PRUEBA):
-		DirAccess.remove_absolute(RUTA_PRUEBA)
-	Ajustes.disposicion = DisposicionControles.por_omision()
-	Ajustes.modo_desarrollador = modo_real
-	Ajustes.volumen = volumen_real
-	Ajustes.volumen_musica = musica_real
-	Ajustes.volumen_efectos = efectos_real
-	Ajustes.brillo = brillo_real
-	Ajustes.aplicar_volumen()
-	Mando.aplicar(mando_real)
-	_resumen()
 
 
 func _barra_audio(config: Configuracion, nombre: String) -> HSlider:

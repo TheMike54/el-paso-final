@@ -137,6 +137,9 @@ func _tienda() -> void:
 	await _presionar(&"volver")
 	_caso("Circulo / B cierra el menu y el juego sigue", tienda.menu == null and not get_tree().paused)
 	await _cerrar_con_b(sala, tienda, jugador)
+	tienda.abrir()
+	tienda.menu.free()
+	_caso("liberado sin cerrar, el menu quita la pausa, suelta el HUD y la tienda vuelve a abrirse", not get_tree().paused and not hud.monedas_fijas and tienda.menu == null)
 	sala.free()
 
 	sala = (load(SALA) as PackedScene).instantiate() as Sala

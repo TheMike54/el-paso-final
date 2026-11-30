@@ -22,16 +22,53 @@ const FORMAS: Dictionary = {
 
 func _ready() -> void:
 	_borrar()
+	_sin_partida()
+	_guardar_y_cargar()
+	_botones_ensenados()
+	_guardar_encima()
+	_archivos_danados()
+	_otras_versiones()
+	_banco_y_rangos()
+	_ilegible()
+	_campos_nuevos()
+	_estado_de_partida()
+	_mapa_obtenido()
+	# Lo que se guarda contra el esquema: las claves en los dos sentidos y un recorrido con cada campo cambiado.
+	_claves_contra_esquema()
+	_recorrido_completo()
+	# Ajustes: archivo propio, valores por omision si falta o esta danado.
+	var ruta_ajustes: String = "user://prueba_ajustes.json"
+	_ajuste_vibracion(ruta_ajustes)
+	_ajuste_temblor(ruta_ajustes)
+	_ajustes_que_faltan_o_se_recortan(ruta_ajustes)
+	_ajuste_fps(ruta_ajustes)
+	_ajustes_avanzados(ruta_ajustes)
+	_ajustes_volumen_y_brillo(ruta_ajustes)
+	_brillo_de_la_sala()
+	_restaurar_ajustes(ruta_ajustes)
+	_jugador_carga_ajustes()
+	_vibracion_respeta_ajuste()
+	_borrar()
+	_guardado_fallido()
+	_resumen()
+
+
+func _sin_partida() -> void:
 	_caso("sin archivo da VACIA", Guardado.cargar(RUTA).estado == Guardado.Estado.VACIA)
 	_escribir(RUTA + ".tmp", JSON.stringify({"version": Guardado.VERSION, "partida": PARTIDA}))
 	_caso("un temporal sin partida da VACIA", Guardado.cargar(RUTA).estado == Guardado.Estado.VACIA)
 
+
+func _guardar_y_cargar() -> void:
 	_caso("guardar devuelve OK", Guardado.guardar(PARTIDA, RUTA) == OK)
 	var leida: Guardado.Resultado = Guardado.cargar(RUTA)
 	_caso("lo guardado se carga VALIDA", leida.estado == Guardado.Estado.VALIDA)
 	_caso("la partida cargada es la guardada", _igual(leida.partida, PARTIDA))
 	_caso("no queda el archivo temporal", not FileAccess.file_exists(RUTA + ".tmp"))
-	# Botones ensenados (campo nuevo): una partida vieja sin el campo carga vacia, y Partida los lleva y los trae.
+
+
+# Botones ensenados (campo nuevo): una partida vieja sin el campo carga vacia, y Partida los lleva y los trae.
+func _botones_ensenados() -> void:
 	var sin_botones: Dictionary = PARTIDA.duplicate(true)
 	sin_botones.erase("botones_ensenados")
 	Guardado.guardar(sin_botones, RUTA)
@@ -47,6 +84,8 @@ func _ready() -> void:
 	_caso("Partida guarda y recupera los botones ensenados, sin repetir", Partida.botones_ensenados == [&"saltar"])
 	Partida.reiniciar()
 
+
+func _guardar_encima() -> void:
 	var segunda: Dictionary = PARTIDA.duplicate(true)
 	segunda["banco"] = {"sala": "raices_2", "id": "banco_raices_2"}
 	_caso("guardar sobre una partida existente devuelve OK", Guardado.guardar(segunda, RUTA) == OK)
@@ -56,6 +95,8 @@ func _ready() -> void:
 	_caso("un temporal sobrante no afecta la carga", _igual(Guardado.cargar(RUTA).partida, segunda))
 	_caso("guardar con un temporal sobrante devuelve OK", Guardado.guardar(PARTIDA, RUTA) == OK)
 
+
+func _archivos_danados() -> void:
 	var texto: String = FileAccess.get_file_as_string(RUTA)
 	_danada("texto que no es JSON", "esto no es una partida")
 	_danada("archivo cortado a la mitad", texto.substr(0, floori(texto.length() / 2.0)))
@@ -71,6 +112,8 @@ func _ready() -> void:
 	otro_tipo["habilidades"] = "impulso"
 	_danada("campo con otro tipo", JSON.stringify({"version": Guardado.VERSION, "partida": otro_tipo}))
 
+
+func _otras_versiones() -> void:
 	_escribir(RUTA, JSON.stringify({"version": Guardado.VERSION + 1, "partida": PARTIDA}))
 	_caso("version mas nueva da INCOMPATIBLE", Guardado.cargar(RUTA).estado == Guardado.Estado.INCOMPATIBLE)
 	_escribir(RUTA, JSON.stringify({"version": 0, "partida": PARTIDA}))
@@ -80,6 +123,9 @@ func _ready() -> void:
 	# La 3 tenia la brujula entre los amuletos: hasta terminar el juego no se convierte (ver Guardado.VERSION).
 	_escribir(RUTA, JSON.stringify({"version": 3, "partida": PARTIDA}))
 	_caso("una partida de la version 3 da INCOMPATIBLE (sin conversion)", Guardado.cargar(RUTA).estado == Guardado.Estado.INCOMPATIBLE)
+
+
+func _banco_y_rangos() -> void:
 	var sin_banco: Dictionary = PARTIDA.duplicate(true)
 	sin_banco["banco"] = {}
 	_escribir(RUTA, JSON.stringify({"version": Guardado.VERSION, "partida": sin_banco}))
@@ -97,8 +143,10 @@ func _ready() -> void:
 	mochila_negativa["mochila"]["monto"] = -0.5
 	_danada("mochila con monto negativo menor que uno", JSON.stringify({"version": Guardado.VERSION, "partida": mochila_negativa}))
 
-	# Un archivo que existe y no se abre no esta danado. El caso real (bloqueado por otro proceso) se probo a mano:
-	# FileAccess da ERR_FILE_CANT_OPEN; aqui se finge porque no se monta igual en todos los sistemas.
+
+# Un archivo que existe y no se abre no esta danado. El caso real (bloqueado por otro proceso) se probo a mano:
+# FileAccess da ERR_FILE_CANT_OPEN; aqui se finge porque no se monta igual en todos los sistemas.
+func _ilegible() -> void:
 	Guardado.guardar(PARTIDA, RUTA)
 	Guardado.fingir_fallo(RUTA, ERR_FILE_CANT_OPEN)
 	_caso("un archivo intacto que no se puede abrir da ILEGIBLE y no DANADA", Guardado.cargar(RUTA).estado == Guardado.Estado.ILEGIBLE)
@@ -107,7 +155,9 @@ func _ready() -> void:
 	var no_abre: FileAccess = FileAccess.open("user://carpeta_que_no_existe/nada.json", FileAccess.READ)
 	_caso("un error de abrir otro archivo no vuelve ILEGIBLE una partida buena", no_abre == null and Guardado.cargar(RUTA).estado == Guardado.Estado.VALIDA)
 
-	# Campos nuevos con valor por omision (Guardado.NUEVOS), con una lista de prueba.
+
+# Campos nuevos con valor por omision (Guardado.NUEVOS), con una lista de prueba.
+func _campos_nuevos() -> void:
 	var nuevos: Dictionary[String, Variant] = {"cuenta": 0.0, "lista": []}
 	var sin_nuevos: Dictionary = PARTIDA.duplicate(true)
 	_caso("completar rellena los campos nuevos que faltan", Guardado.completar(sin_nuevos, nuevos) and _vale(sin_nuevos["cuenta"], 0.0) and _vale(sin_nuevos["lista"], []))
@@ -119,7 +169,9 @@ func _ready() -> void:
 	con_nuevos["lista"] = "x"
 	_caso("un campo nuevo con otro tipo no completa (DANADA al cargar)", not Guardado.completar(con_nuevos, nuevos))
 
-	# El estado de la partida se guarda y se carga entero.
+
+# El estado de la partida se guarda y se carga entero.
+func _estado_de_partida() -> void:
 	Partida.reiniciar()
 	Partida.vidas_maximas = 5
 	Partida.banco = "banco_raices_2"
@@ -139,7 +191,9 @@ func _ready() -> void:
 	_caso("Partida vuelve con PejeCoins, mapas y el estado de sus salas", Partida.monedas == 150 and Partida.mapas.size() == 1 and Partida.mapas.has("raices") and _vale(Partida.estado_de("raices_2", "coleccionable"), true) and _vale(Partida.estado_de("raices_2", "ascensor"), 3))
 	_caso("continuar empieza sin Inspiracion y sin enemigos vencidos", Partida.inspiracion == 0 and Partida.enemigos_vencidos.is_empty())
 
-	# Un mapa, en el suelo o como recompensa, pasa por obtener_mapa: autoguarda una vez y queda guardado.
+
+# Un mapa, en el suelo o como recompensa, pasa por obtener_mapa: autoguarda una vez y queda guardado.
+func _mapa_obtenido() -> void:
 	_aislar_partida(RUTA)
 	var antes: int = Partida.autoguardados
 	Partida.obtener_mapa("raices")
@@ -155,12 +209,8 @@ func _ready() -> void:
 	_caso("el mapa sigue al recargar", Partida.mapas == ["raices"])
 	_restaurar_partida()
 
-	# Lo que se guarda contra el esquema: las claves en los dos sentidos y un recorrido con cada campo cambiado.
-	_claves_contra_esquema()
-	_recorrido_completo()
 
-	# Ajustes: archivo propio, valores por omision si falta o esta danado.
-	var ruta_ajustes: String = "user://prueba_ajustes.json"
+func _ajuste_vibracion(ruta_ajustes: String) -> void:
 	DirAccess.remove_absolute(ruta_ajustes)
 	Ajustes.cargar(ruta_ajustes)
 	_caso("sin archivo de ajustes la vibracion esta encendida", Ajustes.vibracion)
@@ -172,6 +222,9 @@ func _ready() -> void:
 	_escribir(ruta_ajustes, "{ no es json")
 	Ajustes.cargar(ruta_ajustes)
 	_caso("un archivo de ajustes danado deja los valores por omision", Ajustes.vibracion)
+
+
+func _ajuste_temblor(ruta_ajustes: String) -> void:
 	DirAccess.remove_absolute(ruta_ajustes)
 	Ajustes.cargar(ruta_ajustes)
 	_caso("sin archivo de ajustes el temblor esta encendido", Ajustes.temblor)
@@ -180,6 +233,10 @@ func _ready() -> void:
 	Ajustes.temblor = true
 	Ajustes.cargar(ruta_ajustes)
 	_caso("el temblor apagado vuelve apagado", not Ajustes.temblor)
+
+
+# Un archivo de antes de un ajuste, o con un valor fuera de rango o de otro tipo.
+func _ajustes_que_faltan_o_se_recortan(ruta_ajustes: String) -> void:
 	_escribir(ruta_ajustes, '{"version": 1, "ajustes": {"vibracion": false}}')
 	Ajustes.cargar(ruta_ajustes)
 	_caso("un archivo de antes del temblor lo deja encendido y respeta la vibracion", Ajustes.temblor and not Ajustes.vibracion)
@@ -190,6 +247,9 @@ func _ready() -> void:
 	_escribir(ruta_ajustes, '{"version": 1, "ajustes": {"volumen_musica": "alto", "brillo": "x"}}')
 	Ajustes.cargar(ruta_ajustes)
 	_caso("un volumen o un brillo que no es numero deja el valor por omision", is_equal_approx(Ajustes.volumen_musica, 1.0) and is_equal_approx(Ajustes.brillo, Ajustes.BRILLO_POR_OMISION))
+
+
+func _ajuste_fps(ruta_ajustes: String) -> void:
 	_escribir(ruta_ajustes, '{"version": 1, "ajustes": {"vibracion": false}}')
 	Ajustes.cargar(ruta_ajustes)
 	_caso("un archivo de antes de los FPS los deja en 60", Ajustes.fps == 60)
@@ -208,6 +268,9 @@ func _ready() -> void:
 	_caso("sin limite (0) solo con 120, Recursos en alto y pantalla de 90 Hz o mas", Ajustes.limite_fps(120, true, 120.0) == 0 and Ajustes.limite_fps(120, true, 90.0) == 0)
 	_caso("60 con 60 elegidos, con Recursos en bajo, con pantalla de 60 Hz o desconocida (-1)", Ajustes.limite_fps(60, true, 120.0) == 60 and Ajustes.limite_fps(120, false, 120.0) == 60 and Ajustes.limite_fps(120, true, 60.0) == 60 and Ajustes.limite_fps(120, true, -1.0) == 60)
 	_caso("en un menu, 60 aunque se elijan 120 con todo a favor", Ajustes.limite_fps(120, true, 120.0, true) == 60)
+
+
+func _ajustes_avanzados(ruta_ajustes: String) -> void:
 	_caso("luces 2D: solo con el ajuste encendido y Recursos en alto", Ajustes.luces_avanzadas_activas(true, false) and not Ajustes.luces_avanzadas_activas(true, true) and not Ajustes.luces_avanzadas_activas(false, false))
 	_escribir(ruta_ajustes, '{"version": 1, "ajustes": {"vibracion": false}}')
 	Ajustes.cargar(ruta_ajustes)
@@ -221,6 +284,9 @@ func _ready() -> void:
 	_escribir(ruta_ajustes, '{"version": 1, "ajustes": {"niebla": "si", "mostrar_fps": 1}}')
 	Ajustes.cargar(ruta_ajustes)
 	_caso("una niebla o un mostrar FPS que no es si o no deja el valor por omision", not Ajustes.niebla and not Ajustes.mostrar_fps)
+
+
+func _ajustes_volumen_y_brillo(ruta_ajustes: String) -> void:
 	Ajustes.volumen_musica = 0.3
 	Ajustes.volumen_efectos = 0.6
 	Ajustes.brillo = 0.8
@@ -232,6 +298,9 @@ func _ready() -> void:
 	_caso("musica, efectos y brillo vuelven como se guardaron", is_equal_approx(Ajustes.volumen_musica, 0.3) and is_equal_approx(Ajustes.volumen_efectos, 0.6) and is_equal_approx(Ajustes.brillo, 0.8))
 	_caso("el volumen pasa a dB: 1 es 0 dB y 0,5 queda por debajo", is_equal_approx(Ajustes.db_de(1.0), 0.0) and Ajustes.db_de(0.5) < -5.0)
 	_caso("el brillo bajo oscurece, el alto aclara, fuera de rango se recorta y 1 no cambia nada", Brillo.color_para(0.5).is_equal_approx(Color(0.5, 0.5, 0.5)) and Brillo.color_para(1.5).is_equal_approx(Color(1.5, 1.5, 1.5)) and Brillo.color_para(3.0).is_equal_approx(Color(1.5, 1.5, 1.5)) and Brillo.color_para(1.0).is_equal_approx(Color.WHITE))
+
+
+func _brillo_de_la_sala() -> void:
 	Ajustes.brillo = 0.8
 	var modulado: Brillo = Brillo.new()
 	add_child(modulado)
@@ -241,14 +310,20 @@ func _ready() -> void:
 	_caso("mover la barra cambia el modulado de la sala viva", modulado.color.is_equal_approx(Color(1.3, 1.3, 1.3)))
 	modulado.free()
 	_caso("al salir de la sala no queda modulado vivo", Brillo.instancia == null)
+
+
+func _restaurar_ajustes(ruta_ajustes: String) -> void:
 	DirAccess.remove_absolute(ruta_ajustes)
 	Ajustes.temblor = Ajustes.POR_OMISION["temblor"]
 	Ajustes.volumen_musica = 1.0
 	Ajustes.volumen_efectos = 1.0
 	Ajustes.brillo = Ajustes.BRILLO_POR_OMISION
 	Ajustes.aplicar_volumen()
-	# El jugador carga los ajustes al entrar (lee user://ajustes.json, sin escribirlo), sin esperar a
-	# que la pausa o la vibracion lo hagan antes.
+
+
+# El jugador carga los ajustes al entrar (lee user://ajustes.json, sin escribirlo), sin esperar a
+# que la pausa o la vibracion lo hagan antes.
+func _jugador_carga_ajustes() -> void:
 	# _cargados es la bandera de cargar_una_vez y no tiene reinicio publico: se pone a mano para ver que el
 	# jugador la enciende; no vale la pena agregar uno solo para esta prueba.
 	Ajustes._cargados = false
@@ -259,7 +334,9 @@ func _ready() -> void:
 	Ajustes.vibracion = Ajustes.POR_OMISION["vibracion"]
 	Ajustes.temblor = Ajustes.POR_OMISION["temblor"]
 
-	# Vibracion: respeta el ajuste y no repite dentro de ticks_entre_vibraciones.
+
+# Vibracion: respeta el ajuste y no repite dentro de ticks_entre_vibraciones.
+func _vibracion_respeta_ajuste() -> void:
 	var vibracion: Vibracion = Vibracion.new()
 	add_child(vibracion)
 	Ajustes.vibracion = false
@@ -271,10 +348,6 @@ func _ready() -> void:
 	_caso("el dano vibra aunque la anterior sea reciente", vibracion.pedidas == 2)
 	vibracion.free()
 	Ajustes.vibracion = Ajustes.POR_OMISION["vibracion"]
-
-	_borrar()
-	_guardado_fallido()
-	_resumen()
 
 
 # Quien juega se entera de que no se guardo: la senal sale una vez, el disquete de exito no, y el Hud muestra su texto

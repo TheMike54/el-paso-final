@@ -1330,5 +1330,17 @@
     "que": "En un telefono, el deslizador de tamano del editor de botones tactiles se mueve y cambia el boton seleccionado (#71)",
     "comprobacion": "manual: docs/pruebas.md, Botones configurables, en el telefono con el APK de desarrollo: la persona confirma que el deslizador de tamano se mueve",
     "pasa": false
+  },
+  {
+    "id": "modal-liberado-en-pausa",
+    "que": "MenuTienda, MenuEstaciones y CobroEstacion liberados sin cerrar() quitan la pausa, sueltan el HUD y avisan del cierre una sola vez",
+    "comprobacion": "herramientas/guiones/nucleo/tienda.guion; herramientas/guiones/nucleo/estaciones.guion",
+    "pasa": true
+  },
+  {
+    "id": "utilidad-pruebas",
+    "que": "Casos nuevos para las roturas que ningun guion detectaba (tabla en planes/cerrados/herramientas-utilidad-pruebas.md): doble salto e impulso al aterrizar, lo perdido en el punto seguro, golpe en el borde de la sala, enemigo con el jugador muerto, fin del ataque, temblor apagado, foco con una pantalla encima, guardar al salir al menu, volumen del panel y de la region, dos dedos en un boton, icono con el arbol en pausa",
+    "comprobacion": "herramientas/guiones/nucleo/doble_salto_recupera.guion; herramientas/guiones/nucleo/impulso_uno_en_el_aire.guion; herramientas/guiones/nucleo/lo_perdido.guion; herramientas/guiones/nucleo/enemigos_moviles.guion; herramientas/guiones/nucleo/enemigo_enganches.guion; herramientas/guiones/nucleo/zona_camara.guion; herramientas/guiones/nucleo/marco.guion; herramientas/guiones/nucleo/musica.guion; herramientas/guiones/nucleo/controles_tactiles.guion; herramientas/guiones/nucleo/icono_boton.guion",
+    "pasa": true
   }
 ]

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c1upoj6f1acol"]
+
+[ext_resource type="Texture2D" uid="uid://0egbjlx4xy65" path="res://contenido/salas/raices/arte/lejana.png" id="1_lejana"]
+[ext_resource type="Script" uid="uid://dm3mhi8bum6cm" path="res://nucleo/prescindible.gd" id="2_prescindible"]
+
+[node name="Lejana" type="Parallax2D"]
+z_index = -90
+scroll_scale = Vector2(0.18, 1)
+repeat_size = Vector2(3616, 0)
+
+[node name="Prescindible" type="Node" parent="."]
+script = ExtResource("2_prescindible")
+
+[node name="Dibujo" type="Sprite2D" parent="."]
+scale = Vector2(4, 4)
+texture = ExtResource("1_lejana")
+centered = false

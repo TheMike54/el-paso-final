@@ -192,6 +192,13 @@ func _panel(musica: Musica) -> void:
 	musica.poner(a, Musica.DB_SILENCIO, 0.01)
 	await _esperar(TICKS_APLICAR + 2)
 	_caso("un tema a DB_SILENCIO no se oye", not musica.se_oye())
+	musica.probar(true)
+	await _esperar(TICKS_APLICAR)
+	var probo: bool = musica.actual == Musica.TEMA_MENU and musica.se_oye()
+	musica.probar(false)
+	await _esperar(TICKS_APLICAR)
+	_caso("al cerrar el panel el tema que habia vuelve a su volumen de region, no al normal",
+			probo and musica.actual == a and is_equal_approx(musica.volumen_db, Musica.DB_SILENCIO) and not musica.se_oye())
 
 
 # La sala Musica es silenciosa y su region, sobre el banco, toca el tema del menu. Se entra en el banco con el tema
@@ -229,8 +236,29 @@ func _region(musica: Musica) -> void:
 	if not musica.mudo:
 		_caso("con pantalla, la reproduccion sigue donde iba (%.2f s, antes %.2f s)" % [_posicion_del_tema(musica), posicion],
 				posicion > 0.0 and _posicion_del_tema(musica) > posicion)
+	await _salir_y_entrar_en_el_tick(musica, sala, region)
 	sala.free()
 	_restaurar_partida()
+
+
+# Sacar al jugador del arbol y devolverlo hace que el area avise la salida y la entrada seguidas, en el mismo tick: la
+# salida diferida ya no debe pedir nada. Se mira con otra llamada diferida, que corre justo despues de esa (en orden de
+# llegada) y antes de que la fisica del tick siguiente vuelva a avisar.
+func _salir_y_entrar_en_el_tick(musica: Musica, sala: Sala, region: RegionMusica) -> void:
+	var jugador: Jugador = sala.get_node(^"Jugador") as Jugador
+	var avisos: Array[String] = []
+	var al_final: Array[bool] = []
+	region.body_exited.connect(func(_cuerpo: Node2D) -> void: avisos.append("sale"))
+	region.body_entered.connect(func(_cuerpo: Node2D) -> void: avisos.append("entra"))
+	var antes: bool = region.dentro and musica.se_oye()
+	sala.remove_child(jugador)
+	sala.add_child(jugador)
+	var en_orden: bool = avisos == (["sale", "entra"] as Array[String])
+	var mirar: Callable = func() -> void: al_final.append(region.dentro and musica.se_oye())
+	mirar.call_deferred()
+	await _esperar(TICKS_APLICAR)
+	_caso("salir y volver a entrar en la region en el mismo tick no apaga la musica",
+			antes and en_orden and al_final == ([true] as Array[bool]))
 
 
 func _sala_en_el_banco() -> Sala:

@@ -1,0 +1,14 @@
+# Como habilidad_doble_salto, y ya parado en la plataforma salta otra vez y vuelve a usar el doble salto: aterrizar lo
+# devuelve. Un salto solo no llega a la altura del cuadro 200.
+escena res://herramientas/salas/sala_doble_salto.tscn
+2 mover_derecha press
+40 saltar press
+60 saltar release
+62 saltar press
+90 saltar release
+110 mover_derecha release
+150 saltar press
+170 saltar release
+172 saltar press
+200 saltar release
+fin 202

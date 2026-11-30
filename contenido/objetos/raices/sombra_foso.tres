@@ -1,0 +1,11 @@
+[gd_resource type="GradientTexture2D" format=3 uid="uid://bka8718fwrx76"]
+
+[sub_resource type="Gradient" id="degradado"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(0.055, 0.043, 0.027, 0, 0.055, 0.043, 0.027, 0.9, 0.02, 0.016, 0.01, 1)
+
+[resource]
+gradient = SubResource("degradado")
+width = 40
+height = 28
+fill_to = Vector2(0, 1)

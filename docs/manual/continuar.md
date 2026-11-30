@@ -43,7 +43,7 @@ Alternativa sin empacador: abrir el `SpriteFrames` en el editor y sumar cuadros 
 - **Herramienta.** Todo el arte nuevo se genera en Google Flow: imágenes con Nano Banana Pro y video con Veo 3.1 Lite. Flow cambia seguido, así que hay que revisar la interfaz en pantalla. Sin comprobar: cómo se ve con una cuenta sin plan de pago.
 - **Se generan primero las imágenes y después el video,** con imagen de inicio y de fin.
 - **Procesar.** Las imágenes llegan en JPG. Hay que recortarlas, escalarlas y pasarlas a PNG con transparencia. Escala y capas: `docs/arte-y-rendimiento.md`, «Recursos».
-- **Tamaños.** Personaje de 160 px en la vista de 1280×720; ninguna imagen de más de 2048 px. El único ícono de amuleto en el repo mide 112×112 y se ve a 56 px (`LADO_ICONO_FILA` en `nucleo/tema.gd`).
+- **Tamaños.** Personaje de 160 px en la vista de 1280×720; ninguna imagen de más de 2048 px. Los íconos de amuletos y útiles (`contenido/objetos/equipo/`) miden 112×112 y se ven a 56 px en las listas (`LADO_ICONO_FILA` en `nucleo/tema.gd`).
 - **Entrar al juego.** `docs/guias/arte.md`, y su línea en `docs/uso-de-ia.md`. Para íconos, su sección «Iconos de amuleto o útil».
 - **Mipmaps.** Todo PNG de `contenido/` los necesita o el validador falla; se ajustan en el panel Import del editor.
 
@@ -51,7 +51,7 @@ Alternativa sin empacador: abrir el `SpriteFrames` en el editor y sumar cuadros 
 
 **Del juego**
 
-- Las Raíces está en caja gris: de `raices_1` a `raices_8` se llega jugando, con la Cucaracha, la Polilla y el Hongo escupidor, todos sin arte. `raices_3` tiene al Eterno (mapas de La Celda y de Las Raíces y pluma del mapa), el banco y la tienda; `raices_4` esconde Patas de Cucaracha y `raices_6`, Caparazón de Cucaracha; `raices_7` da el impulso y la salida de `raices_8` lleva a la pantalla de cierre (`contenido/cierre/pantalla_cierre.tscn`). La Polilla solo está en `raices_4`; `raices_5` y `raices_6` tienen Cucarachas y Hongos escupidores, y `raices_7` y `raices_8` no tienen enemigos.
+- Las Raíces tiene arte en sus ocho salas y en sus tres enemigos (30-nov-2026); falta verla y medir sus FPS en el teléfono (#29). No tienen dibujo propio la caminata de la Cucaracha (#44: usa un cuadro fijo), el objeto del impulso de `raices_7` (un cuadro celeste), las paredes y los techos (tierra lisa) ni la salida de `raices_8` (solo una luz). `raices_3` tiene al Eterno (mapas de La Celda y de Las Raíces y pluma del mapa), el banco y la tienda; `raices_4` esconde Patas de Cucaracha y `raices_6`, Caparazón de Cucaracha; `raices_7` da el impulso y la salida de `raices_8` lleva a la pantalla de cierre (`contenido/cierre/pantalla_cierre.tscn`). La Polilla solo está en `raices_4`; `raices_5` y `raices_6` tienen Cucarachas y Hongos escupidores, y `raices_7` y `raices_8` no tienen enemigos.
 - Solo español y solo Android; la PC sirve para desarrollar.
 - Un banco sin su mesa con sillas deja al jugador dormido con los brazos en el aire: todo banco de una sala del juego
   lleva el dibujo como hijo y `mirando = 1` (`docs/errores/2026-11-17-banco-sin-mesa.md` y
@@ -65,7 +65,7 @@ Alternativa sin empacador: abrir el `SpriteFrames` en el editor y sumar cuadros 
 
 **Del proyecto**
 
-- Guiones intermitentes: `habilidad_caida_en_picada_desde_suelo` y `sala_puerta_b_pared`. Si fallan, se repiten antes de investigar; el log completo del fallo queda en `.godot/guiones-fallidos/` (`docs/errores/2026-11-22-guiones-intermitentes.md`).
+- Guiones que fallaron alguna vez sin causa hallada: `habilidad_caida_en_picada_desde_suelo` y `sala_puerta_b_pared`. No se reproducen (100 de 100 cada uno, 30-nov-2026). Si uno vuelve a fallar, se mira su log en `.godot/guiones-fallidos/` (`docs/errores/2026-11-22-guiones-intermitentes.md`).
 - El código de salida de Godot no sirve: hay que usar `.\herramientas\validar.ps1` y `.\herramientas\correr-guiones.ps1`.
 - Mover o renombrar una escena fuera del editor rompe rutas (`CLAUDE.md`, «Entorno y trampas»).
 - Las pruebas de sensación, táctil y FPS son manuales: ver `docs/pruebas.md`. Varias filas siguen sin marcar en los `funciones.json`.

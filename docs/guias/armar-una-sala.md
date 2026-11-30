@@ -109,8 +109,8 @@ enemigos) y `contenido/salas/raices/raices_7.tscn` (con el objeto del impulso y 
     a píxeles enteros. Sin salas es 0. Y es solo un dato: dónde va cada zona lo fija `origen_mapa` con la regla de
     subida (`docs/sala.md`, propiedad `posicion_mapa`). Si sale un `error=` distinto de 0, o N no sube con la sala nueva, la escena no carga o
     no tiene `id`: correr `validar.ps1` y leer su primer fallo.
-15. Validar con `.\herramientas\validar.ps1` (debe imprimir `fallos=0`). Los `AVISO` no fallan; uno dice si a la
-    sala le falta su guion (paso 16). Una escena nueva cambia `docs/manual/tablas-generadas.md`: correr
+15. Validar con `.\herramientas\validar.ps1` (debe imprimir `fallos=0`). Los `AVISO` no fallan. Una sala de
+    `contenido/` sin su guion (paso 16) sí falla: la validación final se corre después de escribirlo. Una escena nueva cambia `docs/manual/tablas-generadas.md`: correr
     `.\herramientas\generar-tablas.ps1` y subir ese archivo con la sala, o el CI falla.
 16. Escribir el guion de la sala en `herramientas/guiones/contenido/<id>_puertas.guion` con su `.esperado`: entra por
     la `Entrada`, llega a la puerta, la cruza y comprueba `escena` y `senal /root/Eventos cambio_de_sala`. Modelo:
@@ -146,9 +146,8 @@ enemigos) y `contenido/salas/raices/raices_7.tscn` (con el objeto del impulso y 
 
     Entregar el bloque de commit como indica `docs/guias/como-trabajamos.md`.
 
-La primera estación real y la bolsa de preguntas de la mochila se crean con su zona: la tabla en
-`contenido/estaciones.tres` y la bolsa en `contenido/preguntas_mochila.tres`, con un guion que cruce la estación.
-Sin bolsa, la mochila se recupera enseguida; las preguntas reales son contenido de la zona.
+La primera estación real se crea con su zona: la tabla en `contenido/estaciones.tres`, con un guion que cruce la
+estación. La bolsa de preguntas de la mochila ya existe y es una para todo el juego (`contenido/preguntas_mochila.tres`).
 
 ## Si algo falla
 

@@ -16,7 +16,7 @@ Para correr varios desde el repo, como el CI: `.\herramientas\correr-guiones.ps1
 con sus líneas `FALLO`, `GUION FALLA`, `SCRIPT ERROR` o `ERROR:` y termina con `RESUMEN total=N OK=N MALOS=N`; sale
 con 0 solo si `MALOS=0`. Un guion está bien con el criterio del CI: su salida tiene `GUION OK` y ninguna línea
 `SCRIPT ERROR` ni `ERROR:`. Corre en serie porque las pruebas comparten archivos de `user://` (por ejemplo
-`Partida.RUTA_PRUEBAS` y `ajustes.json`).
+`prueba_aislada.json` y `ajustes.json`).
 
 - `<nombre>.guion`: líneas `<cuadro> <acción> press|release` y una línea `fin <cuadro>`. Los cuadros de las
   entradas van de 1 a `fin` menos 1.
@@ -101,7 +101,7 @@ con 0 solo si `MALOS=0`. Un guion está bien con el criterio del CI: su salida t
   - `_usar(con_control)`: anota el último dispositivo (control o toque) y espera a que los íconos lo vean.
   - `_escribir(ruta, texto)`: escribe un archivo de texto.
   - `_aislar_partida(ruta)`: recuerda la ruta de guardado de `Partida`, la cambia a `ruta` (por omisión
-    `Partida.RUTA_PRUEBAS`) y reinicia la partida. No borra el archivo antes: la prueba que necesita empezar sin él
+    `RUTA_AISLADA`, `user://prueba_aislada.json`; no es la de la zona de pruebas) y reinicia la partida. No borra el archivo antes: la prueba que necesita empezar sin él
     lo borra ella.
   - `_restaurar_partida()`: lo deshace al final: reinicia la partida, devuelve la ruta de antes y borra el archivo
     de prueba y su `.tmp`.

@@ -11,7 +11,7 @@ Lo que ya se decidió y por qué, para no volver a discutirlo sin una razón nue
 | Renderer Compatibility en PC y en móvil | Es el más compatible con teléfonos de gama baja |
 | Ninguna textura de más de 2048 px | En gama baja el límite real ronda los 2048 px; lo revisa el validador |
 | Android de 32 y 64 bits (`armeabi-v7a`, `arm64-v8a`) | El teléfono de referencia de gama baja es de 32 bits |
-| Video `.mp4` en el teléfono, `.ogv` solo en PC y guiones | En Android se usa el decodificador del teléfono, sin plugin, a 1080; los `.ogv` son 12,4 MB que allá no se usan |
+| Video `.mp4` en el teléfono, `.ogv` solo en PC y guiones | En Android se usa el decodificador del teléfono, sin plugin, a 1080; los `.ogv` son unos 13 MB que allá no se usan |
 | Dos presets: «Publicacion» sin herramientas y «Desarrollo» con todo y `--print-fps` | Inferido: publicar lo mínimo y medir con lo necesario |
 
 ## Arquitectura
@@ -96,9 +96,21 @@ Lo que ya se decidió y por qué, para no volver a discutirlo sin una razón nue
 | 21-nov-2026 | La Polilla de la primera versión zumba en su sitio y persigue por el aire, como el volador de pruebas; no se queda quieta ni embiste como dice el diseño | Lo decidió la persona al revisar el PR de la primera mitad de Las Raíces; la Polilla ya está hecha y la cubre un guion. Plan: `planes/cerrados/contenido-raices-primera-mitad.md` |
 | 21-nov-2026 | La zona oculta de `raices_4` es una repisa tras un techo rompible, como la de `raices_6`, y no el cuarto tras un muro que pedía el #21 | La persona la aceptó al fusionar el PR #42 |
 | 21-nov-2026 | El validador falla con una sala de `contenido/` sin guion y con un banco del juego sin `Silla` o con `mirando` 0; la ficha de pruebas del volador usa el comportamiento de la Polilla | Plan: `planes/cerrados/contenido-auditoria-21-nov.md` |
+| 15-nov-2026 | Los cambios de la auditoría de noviembre entraron a `main` sin PR, con el permiso de la persona | «va a ser con bypass, no voy a abrir un PR» |
+| 17-nov-2026 | Las Raíces lleva arte propio de banco (#27); la limpieza de riesgo bajo de la auditoría va en el PR del #27 | «3», «vamos a usar esa», «con el PR del issue número 27» |
+| 17-nov-2026 | Tablero al día; el #12 queda como borrador | «y también con el tablero», «únicamente un draft» |
+| 21-nov-2026 | Sprint 3 con #20, #21, #25 a #27; el #28 al Sprint 2 por su fecha (#12) | «adelante, y sí abre el Sprint 3» |
+| 22-nov-2026 | El arte del Sprint 4 entra en un PR por autor y se integra aparte (#53) | «lo suben en un solo issue, o sea, en un solo pull request», «ellos me van a generar el arte y yo lo integro» |
+| 22-nov-2026 | El arte de las capas de Las Raíces lo aprueba la persona responsable del juego; el de los enemigos y la música, quien los hace | «yo voy a revisar esta vez el arte, pero nada más de las capas», «que los aprueben ellos» |
+| 22-nov-2026 | Las piezas jugables y peligros de Las Raíces van en el #44 (pasa a 13 puntos); dormir en los bancos de `raices_3` y `raices_7`, en el #46; issues nuevos del Sprint 4 y, tras el #53, el manual | «adelante, hazlo así» |
+| 22-nov-2026 | Sprint 4, sus issues y la ejecución de los del responsable del juego por Claude; la tanda del 22-nov corrió en modo bypass y midió en S20 y S50 | «abre el sprint 4», «todo lo que me asignes a mí lo vas a hacer tú», «Sigue en bypass, arranca», «s20 conectado, haz las pruebas q necesites», «s50 conectado tambien» |
+| 23-nov-2026 | El Eterno de `raices_3` da los dos mapas; una partida que ya habló con él no recibe el de La Celda (#63) | «sí, el 63, que el eterno de los dos mapas» |
+| 23-nov-2026 | Los shaders se calientan en el menú y no en el fundido de entrada | «sí, aplica las dos propuestas» |
+| 30-nov-2026 | El diálogo parte el texto largo en vez de achicar la letra (#70); el editor táctil abre con Saltar elegido y con barras anchas, alejadas de la orilla (#71) | «sale vamos con dos y adelante»; detalle en `docs/errores/2026-11-30-dialogo-y-editor-tactil.md` |
+| 30-nov-2026 | El pizarrón «Entrar» de `celda_1` no desaparece al usarlo (#72) | «Yo digo que se quede como está.» |
 
 Planes cerrados con decisiones: `planes/cerrados/nucleo-piezas-celda.md` y `contenido-celda-salas.md` (27-oct); `nucleo-cierre-auditoria.md`, apartado «Tras las pruebas en el S50» (30-oct); `nucleo-auditoria-final.md` (1-nov); `contenido-auditoria-21-nov.md` (21-nov).
 
 ## Decisiones abiertas
 
-Ninguna desde el 3-nov-2026. Una nueva se agrega aquí con un número de registro nuevo; el resto del manual la cita como «pendiente, decisión N».
+Del diseño del juego, ninguna desde el 3-nov-2026; las de trabajo están en `ESTADO.md`, «Decisiones abiertas». Una nueva se agrega aquí con un número de registro nuevo; el resto del manual la cita como «pendiente, decisión N».

@@ -4,13 +4,13 @@ extends ComportamientoEnemigo
 # rebotan, sin dano ni Inspiracion, para que el jugador tenga que esperar a que abra. Parte de escupidor.gd.
 
 const DatosHongoEscupidor = preload("datos_hongo_escupidor.gd")
-## Oscurecimiento del dibujo mientras esta cerrado (en caja gris no hay otra forma de verlo).
+## Oscurecimiento de la caja gris mientras esta cerrado; con arte lo dice su dibujo.
 const COLOR_CERRADO: Color = Color(0.45, 0.45, 0.45)
-## La espora: el disparo del nucleo no se dibuja, asi que el Hongo le pone un circulo del color de los hongos de la
-## zona, sin luz para que se vea en la oscuridad de la sala.
-const COLOR_ESPORA: Color = Color("5fe0c8")
-const RADIO_ESPORA: float = 18.0
-const LADOS_ESPORA: int = 12
+## Ticks del dibujo de escupir, al salir la espora.
+const TICKS_LANZAR: int = 12
+## La espora: el disparo del nucleo no se dibuja, asi que el Hongo le pone su imagen, sin luz para que se vea en la
+## oscuridad de la sala.
+const TEXTURA_ESPORA: Texture2D = preload("res://contenido/enemigos/hongo_escupidor/arte/espora_proyectil.png")
 const MATERIAL_SIN_LUZ: CanvasItemMaterial = preload("res://nucleo/arte/sin_luz.tres")
 
 enum Estado { ABIERTO, AVISANDO, CERRADO }
@@ -23,6 +23,7 @@ var cierres: int = 0
 
 var _ticks: int = 0
 var _ticks_espera: int = 0
+var _ticks_lanzar: int = 0
 var _d: DatosHongoEscupidor = null
 
 
@@ -53,6 +54,20 @@ func actuar() -> void:
 			_ticks -= 1
 			if _ticks <= 0:
 				_abrir()
+	_animar()
+
+
+# El dibujo de cada estado; escupir se ve unos ticks al salir la espora.
+func _animar() -> void:
+	if _ticks_lanzar > 0:
+		_ticks_lanzar -= 1
+	match estado:
+		Estado.CERRADO:
+			enemigo.animar(&"cerrado")
+		Estado.AVISANDO:
+			enemigo.animar(&"aviso")
+		Estado.ABIERTO:
+			enemigo.animar(&"lanzar" if _ticks_lanzar > 0 else Enemigo.ANIM_QUIETO)
 
 
 ## Cerrado, todo golpe rebota.
@@ -67,7 +82,7 @@ func _al_golpear(_atacante: Node2D, _dano: int) -> void:
 	estado = Estado.CERRADO
 	_ticks = _d.ticks_cerrado
 	cierres += 1
-	enemigo.modulate = COLOR_CERRADO
+	enemigo.modulate = COLOR_CERRADO if enemigo.animacion == null else Color.WHITE
 
 
 func _abierto() -> void:
@@ -92,17 +107,14 @@ func _avisando(objetivo: Jugador) -> void:
 	var destino: Vector2 = objetivo.global_position + Vector2(0.0, -40.0)
 	var espora: ProyectilEnemigo = lanzar_en_arco(_d.salida, destino, _d.grados, _d.gravedad_bola, _d.tope, 1, true)
 	_dibujar_espora(espora)
+	_ticks_lanzar = TICKS_LANZAR
 	lanzados += 1
 
 
-## Un circulo del tamano de la forma del disparo (ProyectilEnemigo.TAMANO), hijo del disparo para que viaje con el.
+## Su imagen, del tamano de la forma del disparo (ProyectilEnemigo.TAMANO), hija del disparo para que viaje con el.
 func _dibujar_espora(espora: ProyectilEnemigo) -> void:
-	var puntos: PackedVector2Array = PackedVector2Array()
-	for i: int in range(LADOS_ESPORA):
-		puntos.append(Vector2.from_angle(TAU * float(i) / float(LADOS_ESPORA)) * RADIO_ESPORA)
-	var dibujo: Polygon2D = Polygon2D.new()
-	dibujo.polygon = puntos
-	dibujo.color = COLOR_ESPORA
+	var dibujo: Sprite2D = Sprite2D.new()
+	dibujo.texture = TEXTURA_ESPORA
 	dibujo.material = MATERIAL_SIN_LUZ
 	espora.add_child(dibujo)
 

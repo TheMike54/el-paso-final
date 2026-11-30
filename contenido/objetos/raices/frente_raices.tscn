@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dovt8unj3pthh"]
+
+[ext_resource type="Texture2D" uid="uid://bwu7ifav3k5eq" path="res://contenido/salas/raices/arte/m_raiz_gruesa.png" id="1_gruesa"]
+[ext_resource type="Texture2D" uid="uid://bocpd50a7m34r" path="res://contenido/salas/raices/arte/m_raiz_enredada.png" id="2_enredada"]
+
+[node name="FrenteRaices" type="Node2D"]
+use_parent_material = true
+
+[node name="Enredada" type="Sprite2D" parent="."]
+use_parent_material = true
+position = Vector2(150, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("2_enredada")
+centered = false
+
+[node name="Gruesa" type="Sprite2D" parent="."]
+use_parent_material = true
+position = Vector2(1450, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("1_gruesa")
+centered = false
+
+[node name="Enredada2" type="Sprite2D" parent="."]
+use_parent_material = true
+position = Vector2(2700, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("2_enredada")
+centered = false
+flip_h = true

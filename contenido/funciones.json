@@ -334,5 +334,41 @@
     "que": "Las Raices tiene su tema (contenido/zonas/raices/musica_raices.ogg, Google Flow Music, con loop) en la base de la zona, a -10 dB: suena en sus salas y no vuelve a empezar al cruzar una puerta (#45)",
     "comprobacion": "herramientas/guiones/contenido/raices_8_puertas.guion",
     "pasa": true
+  },
+  {
+    "id": "raices-enemigos-arte",
+    "que": "La Cucaracha, la Polilla y el Hongo escupidor llevan su arte: cada estado toca su animacion, el golpe se ve y la muerte queda en la sala y se va (#53)",
+    "comprobacion": "herramientas/guiones/contenido/dibujo_enemigo.guion",
+    "pasa": true
+  },
+  {
+    "id": "raices-rutas-con-arte",
+    "que": "Con el arte puesto, las rutas de raices_1 a raices_8 se recorren igual que en caja gris; como se ve lo comprueba raices-arte-telefono (#53)",
+    "comprobacion": "herramientas/guiones/contenido/raices_1_puertas.guion;herramientas/guiones/contenido/raices_2_ruta.guion;herramientas/guiones/contenido/raices_3_ruta.guion;herramientas/guiones/contenido/raices_4_ruta.guion;herramientas/guiones/contenido/raices_5_ruta.guion;herramientas/guiones/contenido/raices_6_ruta.guion;herramientas/guiones/contenido/raices_7_ruta.guion;herramientas/guiones/contenido/raices_8_ruta.guion",
+    "pasa": true
+  },
+  {
+    "id": "raices-arte-telefono",
+    "que": "En el telefono el arte de raices_1 a raices_8 deja ver que se pisa, que lastima y por donde se sale, en Recursos bajo y alto, con los FPS anotados (#53, #29)",
+    "comprobacion": "manual: docs/pruebas.md, «Arte de Las Raíces»",
+    "pasa": false
+  },
+  {
+    "id": "aviso-puerta-celda-1",
+    "que": "El pizarron «Entrar» de celda_1 sigue a la vista frente a la puerta (#72)",
+    "comprobacion": "herramientas/guiones/contenido/celda_1_puertas.guion",
+    "pasa": true
+  },
+  {
+    "id": "aviso-banco-celda-1",
+    "que": "El pizarron «Descansa aquí» junto al banco de celda_1 se da por hecho al sentarse, una vez por partida (#73)",
+    "comprobacion": "herramientas/guiones/contenido/celda_banco.guion",
+    "pasa": true
+  },
+  {
+    "id": "avisos-celda-1-telefono",
+    "que": "En el telefono los pizarrones del banco y de la puerta de celda_1 se entienden y se usan con el dedo (#72, #73)",
+    "comprobacion": "manual: docs/pruebas.md, «Pizarrones de La Celda»",
+    "pasa": false
   }
 ]

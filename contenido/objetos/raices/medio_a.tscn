@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dl2iw5tivkanh"]
+
+[ext_resource type="Texture2D" uid="uid://dv0kv1ro5byu4" path="res://contenido/salas/raices/arte/m_tronco_caido.png" id="1_tronco"]
+[ext_resource type="Texture2D" uid="uid://df01i2fckxidk" path="res://contenido/salas/raices/arte/m_hongo.png" id="2_hongo"]
+[ext_resource type="Texture2D" uid="uid://duyljdc7gdqma" path="res://contenido/salas/raices/arte/m_roca_credencial.png" id="3_roca"]
+[ext_resource type="Texture2D" uid="uid://cjg430fx6uw3" path="res://contenido/salas/raices/arte/m_hongos_racimo.png" id="4_racimo"]
+
+[node name="MedioA" type="Node2D"]
+
+[node name="Tronco" type="Sprite2D" parent="."]
+position = Vector2(420, -266)
+scale = Vector2(2, 2)
+texture = ExtResource("1_tronco")
+centered = false
+
+[node name="Racimo" type="Sprite2D" parent="."]
+position = Vector2(1080, -48)
+scale = Vector2(2, 2)
+texture = ExtResource("4_racimo")
+centered = false
+
+[node name="Hongo" type="Sprite2D" parent="."]
+position = Vector2(1290, -154)
+scale = Vector2(2, 2)
+texture = ExtResource("2_hongo")
+centered = false
+
+[node name="Roca" type="Sprite2D" parent="."]
+position = Vector2(1720, -74)
+scale = Vector2(2, 2)
+texture = ExtResource("3_roca")
+centered = false

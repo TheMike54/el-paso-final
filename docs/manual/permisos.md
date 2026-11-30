@@ -52,7 +52,7 @@ El motor Godot y las plantillas de exportación no aparecen en esa tabla. Quien 
 
 | Tipo | Herramienta |
 |---|---|
-| Código y documentación | Claude Code; Codex desde el 29-oct-2026 |
+| Código y documentación | Claude Code; Codex desde el 29-oct-2026; Claude en el chat de claude.ai |
 | Imágenes | Google Flow con Nano Banana Pro, y Gemini en lo anterior |
 | Imágenes dibujadas por código | Scripts de Godot, sin IA generativa de imágenes |
 | Video | Google Flow con Veo 3.1 Lite, y Veo 3.1 Quality |

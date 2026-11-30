@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://5em5qhvvcjge"]
+
+[ext_resource type="Texture2D" uid="uid://cjg430fx6uw3" path="res://contenido/salas/raices/arte/m_hongos_racimo.png" id="1_racimo"]
+[ext_resource type="Script" uid="uid://dctc7invor25u" path="res://nucleo/luz_sala.gd" id="2_luz"]
+[ext_resource type="CanvasItemMaterial" uid="uid://cbonitpbsi8a6" path="res://nucleo/arte/sin_luz.tres" id="3_sin_luz"]
+
+[node name="HongosLuz" type="Node2D"]
+
+[node name="Racimo" type="Sprite2D" parent="."]
+z_index = -4
+z_as_relative = false
+material = ExtResource("3_sin_luz")
+position = Vector2(-33, -50)
+scale = Vector2(2, 2)
+texture = ExtResource("1_racimo")
+centered = false
+
+[node name="Luz" type="Node2D" parent="."]
+z_index = -3
+z_as_relative = false
+position = Vector2(0, -36)
+script = ExtResource("2_luz")
+radio = 180.0
+tinte = Color(0.37254903, 0.8784314, 0.78431374, 1)
+tipo = 2

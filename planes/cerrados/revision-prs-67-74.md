@@ -1,4 +1,4 @@
-ACTIVO (escrito y aprobado por la persona el 27 y 28-nov-2026)
+CERRADO (30-nov-2026: #67, #68, #69, #74 y #75 fusionados; oír el volumen queda en `docs/pruebas.md`, «Música de Las Raíces»)
 
 # Revisión de los PR #67, #68, #69, #74 y #75 antes de fusionarlos
 

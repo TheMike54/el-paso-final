@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://csus62if4k4y4"]
+
+[ext_resource type="Script" uid="uid://dqs6wqai1iskp" path="res://herramientas/pruebas/prueba_dibujo_enemigo.gd" id="1_prueba"]
+
+[node name="Sala" type="Node"]
+script = ExtResource("1_prueba")

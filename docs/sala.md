@@ -140,7 +140,7 @@ Bancos:
   `mover_derecha`, `mover_abajo`, `saltar` o `atacar` recién presionadas, sin saltar ni atacar; un golpe también lo
   levanta.
 - El banco de una sala del juego lleva las dos cosas: el dibujo de la mesa con sillas como hijo (`Sprite2D` de
-  133 × 82 px en `(-66, -78.72)`, sin centrar, `z_index` -20; en una zona oscura, con `nucleo/arte/sin_luz.tres`) y
+  133 × 82 px en `(-66, -78.72)`, sin centrar, `z_index` -20; en Las Raíces, con `nucleo/arte/sin_luz.tres`) y
   `mirando = 1`. Las poses de sentarse y de dormir están dibujadas sobre esa mesa: sin ella, o mirando al otro lado,
   el jugador se apoya en el aire. Hoy lo llevan `celda_1`, `raices_3` y `raices_7`; el validador falla con un banco de
   `contenido/` sin `Silla` o con `mirando` 0 (`docs/validador.md`).

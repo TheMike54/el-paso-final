@@ -41,6 +41,7 @@ func actuar() -> void:
 	else:
 		_acelerar_hacia(_origen, _d.aceleracion_zumbido, _d.tope_zumbido, _d.radio_zumbido)
 	mover()
+	enemigo.animar(&"perseguir" if persiguiendo else Enemigo.ANIM_QUIETO)
 	if absf(enemigo.velocity.x) > 1.0:
 		enemigo.mirando = signf(enemigo.velocity.x)
 

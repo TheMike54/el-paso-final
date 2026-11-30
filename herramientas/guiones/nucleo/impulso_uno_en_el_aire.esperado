@@ -1,0 +1,9 @@
+# Sigue en el aire al pedir el segundo impulso (56 cuadros despues del primero, con la recarga de 36 ya
+# cumplida) y no avanza: solo el primero lo llevo 200 px desde la Entrada (x=300). El del suelo lo lleva otros 200.
+en 89 en_suelo false
+en 104 en_suelo false
+en 104 x 500 5
+en 104 senal /root/Eventos jugador_impulso 1
+x 700 5
+en_suelo true
+senal /root/Eventos jugador_impulso 2

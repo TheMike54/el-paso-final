@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://8xesvemsxxtd"]
+
+[ext_resource type="PackedScene" uid="uid://dgy2sncgkvcml" path="res://nucleo/enemigo.tscn" id="1_enemigo"]
+[ext_resource type="Resource" uid="uid://c8xf7v2ubg8ya" path="res://contenido/enemigos/polilla/polilla.tres" id="2_ficha"]
+[ext_resource type="Script" uid="uid://dpmm5t17f6lq3" path="res://contenido/enemigos/dibujo_enemigo.gd" id="3_dibujo"]
+[ext_resource type="Texture2D" uid="uid://ciwgnhsh6iap2" path="res://contenido/enemigos/polilla/arte/polilla_zumbar.png" id="4_zumbar"]
+[ext_resource type="Texture2D" uid="uid://dr6f2d6ktgoey" path="res://contenido/enemigos/polilla/arte/polilla_perseguir.png" id="5_perseguir"]
+[ext_resource type="Texture2D" uid="uid://y3kwi11hai6t" path="res://contenido/enemigos/polilla/arte/polilla_golpe.png" id="6_golpe"]
+[ext_resource type="Texture2D" uid="uid://o356aop1f22j" path="res://contenido/enemigos/polilla/arte/polilla_muerte.png" id="7_muerte"]
+
+[sub_resource type="AtlasTexture" id="zumbar_0"]
+atlas = ExtResource("4_zumbar")
+region = Rect2(0, 0, 122, 134)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="zumbar_1"]
+atlas = ExtResource("4_zumbar")
+region = Rect2(122, 0, 122, 134)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="zumbar_2"]
+atlas = ExtResource("4_zumbar")
+region = Rect2(244, 0, 122, 134)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="zumbar_3"]
+atlas = ExtResource("4_zumbar")
+region = Rect2(366, 0, 122, 134)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="perseguir_0"]
+atlas = ExtResource("5_perseguir")
+region = Rect2(0, 0, 122, 134)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="perseguir_1"]
+atlas = ExtResource("5_perseguir")
+region = Rect2(122, 0, 122, 134)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="cuadros"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_golpe")
+}],
+"loop": true,
+"name": &"golpe",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("perseguir_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("perseguir_1")
+}],
+"loop": true,
+"name": &"perseguir",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("zumbar_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("zumbar_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("zumbar_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("zumbar_3")
+}],
+"loop": true,
+"name": &"quieto",
+"speed": 12.0
+}]
+
+[node name="Polilla" node_paths=PackedStringArray("animacion") instance=ExtResource("1_enemigo")]
+ficha = ExtResource("2_ficha")
+animacion = NodePath("Dibujo")
+
+[node name="Dibujo" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -35)
+sprite_frames = SubResource("cuadros")
+animation = &"quieto"
+script = ExtResource("3_dibujo")
+muerte = ExtResource("7_muerte")

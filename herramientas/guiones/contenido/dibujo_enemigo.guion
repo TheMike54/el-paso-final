@@ -1,0 +1,4 @@
+# La escena de prueba instancia la Cucaracha, la Polilla y el Hongo escupidor con su arte, les cambia el estado, los
+# golpea y los vence, y deja la cuenta en sus propiedades.
+escena res://herramientas/pruebas/sala_dibujo_enemigo.tscn
+fin 420

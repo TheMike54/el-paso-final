@@ -37,7 +37,7 @@ El juego va de abajo hacia arriba. La Celda baja una vez a Las Raíces, el punto
 | # | Zona | Qué es | Peligros y enemigos | Jefe y premio | Estado |
 |---|---|---|---|---|---|
 | 0 | La Celda | Sótano donde te encierran. Tutorial de movimiento | Varillas, cables, aspas | Sin jefe. La Pluma | Hecho |
-| 1 | Las Raíces | Cavernas con raíces, hongos que brillan y cosas caídas hace décadas | Cucaracha, Polilla, Hongo escupidor, raíces con espinas | Sin jefe. Impulso, con un objeto | Hecho en caja gris, sin arte |
+| 1 | Las Raíces | Cavernas con raíces, hongos que brillan y cosas caídas hace décadas | Cucaracha, Polilla, Hongo escupidor, raíces con espinas | Sin jefe. Impulso, con un objeto | Hecho, con arte; falta la caminata de la Cucaracha |
 | 2 | Los Drenajes | Túneles inundados, luz por rejillas | Ajolote, Caracol de tubería, enjambre de moscos, aguas negras, vapor | Ajolote Gigante. Salto en pared | Previsto |
 | 3 | El Barrio Otaku | Mercado subterráneo de neón, pueblo central, con centro seguro y Callejones peligrosos | Gato de la suerte, máquina de cápsulas con patas, figura de colección, cables de neón | La Idol del Barrio, al ritmo de la música. Doble salto | Previsto |
 | 4 | La Ciudad Perdida | Ciudad melancólica de quienes no se titularon; prototipos abandonados | Robot seguidor de línea, dron casero, brazo robótico, Desvelado, engranes, pozo del olvido | Mini jefe: Ventanilla de Control Escolar. Jefe: El Perdido. Caída en picada | Previsto |
@@ -80,7 +80,7 @@ Las zonas usan enemigos con referencia real reconocible, para que el arte salga 
 | Arma | La pluma con que el Eterno nunca firmó se vuelve katana al sostenerla; al final vuelve a ser pluma | Hecho el arma. Mejoras en la papelería, por PejeCoins y cartuchos: previsto |
 | Vidas | 4 al empezar; más con fragmentos | Hecho el valor y la recompensa `VIDA_MAXIMA`; sin fragmentos en la primera versión |
 | Inspiración | Cada golpe llena un bloque; curar 1 vida cuesta 3 bloques; capacidad de 3 a 9 con módulos de RAM | Hecho: 11 puntos por bloque, 33 por curación, tope 99 |
-| Amuletos | 10, comprados o encontrados; carga de 3 a 11; cuestan de 1 a 3 | Hecho el sistema, con 4 efectos. Se ponen sentado en un banco. En el catálogo y en la primera versión hay 2: Patas de Cucaracha, en la repisa oculta de `raices_4`, y Caparazón de Cucaracha, en la de `raices_6` |
+| Amuletos | 10, comprados o encontrados; carga de 3 a 11; cuestan de 1 a 3 | Hecho el sistema, con 3 efectos. Se ponen sentado en un banco. En el catálogo y en la primera versión hay 2: Patas de Cucaracha, en la repisa oculta de `raices_4`, y Caparazón de Cucaracha, en la de `raices_6` |
 | Útiles | 5, en 4 cupos, sin gastar carga: siempre sobra uno | Hechos los 4 cupos, las fichas de los 5 con ícono y sus 5 efectos. La Brújula se compra en la tienda de `raices_3`; los otros cuatro solo los da la sala «Equipo» de la zona de pruebas |
 | Muerte | Sin pantalla de muerte. Reapareces en el banco; tus PejeCoins quedan en una mochila | Hecho. La mochila queda en el último punto seguro |
 | Reto de la mochila | Una pregunta con examen | Hecho: una sola oportunidad; sin la meta, lo perdido se va. La bolsa tiene 12 preguntas (`contenido/preguntas_mochila.tres`) |

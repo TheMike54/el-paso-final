@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://uwya4pe4ineq"]
+
+[ext_resource type="PackedScene" uid="uid://dgy2sncgkvcml" path="res://nucleo/enemigo.tscn" id="1_enemigo"]
+[ext_resource type="Resource" uid="uid://x0c4gbjhmp80" path="res://contenido/enemigos/hongo_escupidor/hongo_escupidor.tres" id="2_ficha"]
+[ext_resource type="Script" uid="uid://dpmm5t17f6lq3" path="res://contenido/enemigos/dibujo_enemigo.gd" id="3_dibujo"]
+[ext_resource type="Texture2D" uid="uid://ccnvk60f5xerx" path="res://contenido/enemigos/hongo_escupidor/arte/hongo_abierto.png" id="4_abierto"]
+[ext_resource type="Texture2D" uid="uid://bv6o5deqjk30j" path="res://contenido/enemigos/hongo_escupidor/arte/hongo_aviso.png" id="5_aviso"]
+[ext_resource type="Texture2D" uid="uid://cy6njrawvl3tg" path="res://contenido/enemigos/hongo_escupidor/arte/hongo_cerrado.png" id="6_cerrado"]
+[ext_resource type="Texture2D" uid="uid://bol06uyr3ufj6" path="res://contenido/enemigos/hongo_escupidor/arte/hongo_golpe.png" id="7_golpe"]
+[ext_resource type="Texture2D" uid="uid://b161kb8727j42" path="res://contenido/enemigos/hongo_escupidor/arte/hongo_muerte.png" id="8_muerte"]
+
+[sub_resource type="AtlasTexture" id="abierto_0"]
+atlas = ExtResource("4_abierto")
+region = Rect2(0, 0, 170, 132)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="abierto_1"]
+atlas = ExtResource("4_abierto")
+region = Rect2(170, 0, 170, 132)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="aviso_0"]
+atlas = ExtResource("5_aviso")
+region = Rect2(0, 0, 170, 132)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="aviso_1"]
+atlas = ExtResource("5_aviso")
+region = Rect2(170, 0, 170, 132)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="cuadros"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("aviso_0")
+}],
+"loop": true,
+"name": &"aviso",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_cerrado")
+}],
+"loop": true,
+"name": &"cerrado",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_golpe")
+}],
+"loop": true,
+"name": &"golpe",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("aviso_1")
+}],
+"loop": true,
+"name": &"lanzar",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("abierto_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("abierto_1")
+}],
+"loop": true,
+"name": &"quieto",
+"speed": 4.0
+}]
+
+[node name="HongoEscupidor" node_paths=PackedStringArray("animacion") instance=ExtResource("1_enemigo")]
+ficha = ExtResource("2_ficha")
+animacion = NodePath("Dibujo")
+
+[node name="Dibujo" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("cuadros")
+animation = &"quieto"
+centered = false
+offset = Vector2(-85, -132)
+script = ExtResource("3_dibujo")
+muerte = ExtResource("8_muerte")

@@ -1,8 +1,9 @@
 extends "res://herramientas/pruebas/prueba_base.gd"
 # Prueba de los ganchos de ComportamientoEnemigo para las mecanicas nuevas: un golpe bloqueado (escudo de frente) no
-# hace dano ni cuenta como golpe a enemigo, y por la espalda si; jugador_lo_mira sigue la mirada del jugador; flotar
-# apaga la gravedad y la devuelve. Usa la sala de enemigos con el fuerte cambiado a una copia de su ficha con el
-# comportamiento de escudo de prueba y gravedad. Deja casos y fallos para enemigo_enganches.guion.
+# hace dano ni cuenta como golpe a enemigo, y por la espalda si; jugador_lo_mira sigue la mirada del jugador;
+# ve_al_jugador no ve al muerto; atacar dura sus ticks; flotar apaga la gravedad y la devuelve. Usa la sala de
+# enemigos con el fuerte cambiado a una copia de su ficha con el comportamiento de escudo de prueba y gravedad. Deja
+# casos y fallos para enemigo_enganches.guion.
 
 const SALA: String = "res://herramientas/salas/sala_enemigos.tscn"
 const ESCUDO: String = "res://herramientas/pruebas/comportamiento_escudo_prueba.gd"
@@ -65,6 +66,20 @@ func _ready() -> void:
 	var lo_mira: bool = comportamiento.jugador_lo_mira()
 	jugador._mirando = 1.0
 	_caso("jugador_lo_mira sigue hacia donde mira el jugador", lo_mira and not comportamiento.jugador_lo_mira())
+
+	# Vivo, cerca y sin solidos en medio lo ve; en el mismo sitio y muerto, no.
+	var ve_vivo: bool = comportamiento.ve_al_jugador(1000.0)
+	jugador.muerto = true
+	var ve_muerto: bool = comportamiento.ve_al_jugador(1000.0)
+	jugador.muerto = false
+	_caso("al jugador muerto no lo ve", ve_vivo and not ve_muerto)
+
+	# Lejos del jugador, para que nada lo quite antes. Margen de un tick a cada lado de sus 10.
+	var ataque: AtaqueEnemigo = comportamiento.atacar(Rect2(-400.0, -160.0, 60.0, 60.0), 10, 1, false)
+	await _esperar(9)
+	var sigue_antes: bool = is_instance_valid(ataque)
+	await _esperar(2)
+	_caso("el ataque se retira al acabar sus ticks, no antes", sigue_antes and not is_instance_valid(ataque))
 
 	comportamiento.flotar(true)
 	fuerte.velocity = Vector2.ZERO

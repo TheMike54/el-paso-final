@@ -1,0 +1,4 @@
+# Parado en la plataforma (y=320) antes del segundo salto; en el cuadro 200, en el segundo doble salto, muy por encima
+# de lo que sube un salto solo.
+en 145 y 320 1
+en 200 y -141 3

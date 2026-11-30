@@ -109,15 +109,21 @@ ataca es un script que la ficha referencia (`comportamiento`), en `contenido/ene
 - Enemigos nuevos: con estas mismas piezas (`Golpeable`, `DanoContacto`, comportamiento en
   la ficha); sus estados, con un `enum` mientras sean pocos; las zonas de golpe, formas invisibles aparte del dibujo;
   la animación, con `AnimatedSprite2D`.
-- **Enemigos de la campaña** (`contenido/enemigos/`, todos en caja gris y con reaparición `AL_VOLVER_A_ENTRAR`):
+- **Enemigos de la campaña** (`contenido/enemigos/`, con reaparición `AL_VOLVER_A_ENTRAR`). Cada uno tiene su
+  escena con arte, `<id>/<id>.tscn`, heredada de `nucleo/enemigo.tscn` con su ficha y su dibujo; la sala la instancia y pone
+  el `id`. Las salas de prueba ponen la ficha en `nucleo/enemigo.tscn` y los ven en caja gris. El dibujo es
+  `contenido/enemigos/dibujo_enemigo.gd`: encima de la animación que pide el comportamiento pone `golpe` 10 ticks, y al
+  vencerlo deja su `muerte` como un `Sprite2D` de la sala (`Restos`) que se desvanece en 45 ticks:
   - Cucaracha (`contenido/enemigos/cucaracha/cucaracha.tres`): vida 2, daño 1, 100×70 px, camina a 100 px/s con
     gravedad, botín 1. Camina como el caminante; a 280 px del jugador se entierra (`flotar`, invisible, sin dañar ni
     recibir golpes) 30 ticks, avisa con polvo bajo el jugador 60 ticks, sale ahí y descansa 120 ticks. Si en ese punto
-    no hay suelo o espacio, sale donde se enterró (`contenido/enemigos/cucaracha/datos_cucaracha.gd`).
+    no hay suelo o espacio, sale donde se enterró (`contenido/enemigos/cucaracha/datos_cucaracha.gd`). No tiene caminata
+    dibujada: camina con el cuadro de `recuperarse`. `cucaracha_aviso.png` no se usa: mientras avisa es invisible.
   - Hongo escupidor (`contenido/enemigos/hongo_escupidor/hongo_escupidor.tres`): vida 3, 90×120 px, fijo, botín 2. Ve
     al jugador a 900 px con vista libre, avisa con un destello 30 ticks y le lanza una espora en arco (`lanzar_en_arco`,
     50°, daño 1, se puede desviar) cada 1,25 s. Un golpe que cuenta lo cierra 90 ticks: cerrado no dispara y
-    `bloquea_golpe` rebota los golpes (`contenido/enemigos/hongo_escupidor/datos_hongo_escupidor.gd`).
+    `bloquea_golpe` rebota los golpes (`contenido/enemigos/hongo_escupidor/datos_hongo_escupidor.gd`). Cerrado se dibuja con
+    el sombrero abajo (en caja gris, más oscuro); la espora lleva su imagen.
   - Polilla (`contenido/enemigos/polilla/polilla.tres`): vida 2, daño 1, 80×70 px, sin gravedad (vuela), sin botín.
     Zumba alrededor de donde empezó (60 px/s, a 24 px) hasta ver al jugador a 330 px sin pared en medio; entonces lo
     persigue acelerando por eje (217 px/s², tope 217 px/s) y choca con las paredes. Tras 600 ticks sin verlo vuelve a

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c0psee4om45h5"]
+
+[node name="MedioPiso" type="ColorRect"]
+offset_left = -400.0
+offset_top = 568.0
+offset_right = 3600.0
+offset_bottom = 1000.0
+mouse_filter = 2
+color = Color(0.1, 0.1, 0.085, 1)

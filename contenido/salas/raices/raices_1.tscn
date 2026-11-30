@@ -1,9 +1,19 @@
 [gd_scene format=3 uid="uid://ccrrtqa2xek20"]
 
 [ext_resource type="PackedScene" uid="uid://cpuog8152jjfx" path="res://contenido/zonas/raices/sala_raices.tscn" id="0_base"]
-[ext_resource type="Script" uid="uid://dglahbp5ygo3w" path="res://nucleo/aviso_accion.gd" id="1_aviso"]
+[ext_resource type="PackedScene" uid="uid://nxamauayucet" path="res://contenido/objetos/raices/fondo_profundo.tscn" id="a_profundo"]
+[ext_resource type="PackedScene" uid="uid://c1upoj6f1acol" path="res://contenido/objetos/raices/fondo_lejana.tscn" id="a_lejana"]
+[ext_resource type="PackedScene" uid="uid://cbk357h537ccp" path="res://contenido/objetos/raices/fondo_medio.tscn" id="a_medio"]
+[ext_resource type="PackedScene" uid="uid://2pgpj0crrwhk" path="res://contenido/objetos/raices/medio_tira.tscn" id="a_medio_tira"]
+[ext_resource type="PackedScene" uid="uid://c0psee4om45h5" path="res://contenido/objetos/raices/medio_piso.tscn" id="a_medio_piso"]
+[ext_resource type="PackedScene" uid="uid://odqhbembrhrk" path="res://contenido/objetos/raices/pasillo_derecha.tscn" id="a_pasillo_derecha"]
+[ext_resource type="PackedScene" uid="uid://bh7xqb8wg5clo" path="res://contenido/objetos/raices/medio_b.tscn" id="a_medio_b"]
+[ext_resource type="PackedScene" uid="uid://dkquh8usr3usj" path="res://contenido/objetos/raices/medio_techo.tscn" id="a_medio_techo"]
+[ext_resource type="PackedScene" uid="uid://dovt8unj3pthh" path="res://contenido/objetos/raices/frente_raices.tscn" id="a_frente"]
+[ext_resource type="PackedScene" uid="uid://bes1lwln3jfsq" path="res://contenido/objetos/raices/superficie.tscn" id="a_superficie"]
+[ext_resource type="PackedScene" uid="uid://5em5qhvvcjge" path="res://contenido/objetos/raices/hongos_luz.tscn" id="a_hongos"]
+[ext_resource type="PackedScene" uid="uid://bqnei6b315a5f" path="res://contenido/objetos/raices/pizarron_raices.tscn" id="a_pizarron"]
 [ext_resource type="PackedScene" uid="uid://t0hl58kau0ro" path="res://contenido/objetos/celda/hueco_techo.tscn" id="2_hueco_techo"]
-[ext_resource type="PackedScene" uid="uid://cantrdqq1cwy8" path="res://nucleo/puerta.tscn" id="3_puerta"]
 [ext_resource type="PackedScene" uid="uid://c1mh87shrjl0d" path="res://nucleo/monedas_sueltas.tscn" id="4_monedas"]
 
 [sub_resource type="RectangleShape2D" id="forma_suelo_izq"]
@@ -43,7 +53,9 @@ offset_top = -40.0
 offset_right = 1200.0
 offset_bottom = 40.0
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
+
+[node name="Superficie" parent="Terreno/SueloIzquierda/Dibujo" instance=ExtResource("a_superficie")]
 
 [node name="ParedIzquierda" type="StaticBody2D" parent="Terreno" index="2"]
 position = Vector2(40, 620)
@@ -57,7 +69,7 @@ offset_top = -620.0
 offset_right = 40.0
 offset_bottom = 620.0
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
 
 [node name="ParedDerecha" type="StaticBody2D" parent="Terreno" index="3"]
 position = Vector2(2440, 620)
@@ -71,7 +83,7 @@ offset_top = -620.0
 offset_right = 40.0
 offset_bottom = 620.0
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
 
 [node name="TechoIzquierda" type="StaticBody2D" parent="Terreno" index="4"]
 position = Vector2(539.5, 40)
@@ -85,7 +97,7 @@ offset_top = -40.0
 offset_right = 539.5
 offset_bottom = 40.0
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
 
 [node name="TechoDerecha" type="StaticBody2D" parent="Terreno" index="5"]
 position = Vector2(1922.5, 40)
@@ -99,7 +111,7 @@ offset_top = -40.0
 offset_right = 477.5
 offset_bottom = 40.0
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
 
 [node name="PuertaArriba" parent="." index="8" instance=ExtResource("2_hueco_techo")]
 position = Vector2(1262, 84)
@@ -109,14 +121,13 @@ puerta_destino = &"abajo"
 llegada = Vector2(0, 180)
 punto_seguro = Vector2(0, 996)
 
-[node name="AvisoCurar" type="Area2D" parent="." index="9"]
+[node name="AvisoCurar" parent="." index="9" instance=ExtResource("a_pizarron")]
 position = Vector2(1900, 1080)
-script = ExtResource("1_aviso")
 acciones = Array[StringName]([&"curar"])
 id = "aviso_curar"
 nota = "Golpea enemigos para ganar Inspiración"
 
-[node name="PuertaDerecha" parent="." index="10" instance=ExtResource("3_puerta")]
+[node name="PuertaDerecha" parent="." index="10" instance=ExtResource("a_pasillo_derecha")]
 position = Vector2(2330, 1080)
 id = &"derecha"
 sala_destino = "raices_2"
@@ -126,3 +137,44 @@ llegada = Vector2(-64, 0)
 [node name="Monedas" parent="." index="11" instance=ExtResource("4_monedas")]
 position = Vector2(600, 1080)
 id = "monedas_raices_1"
+
+[node name="Hongos1" parent="SueloPintado" instance=ExtResource("a_hongos")]
+position = Vector2(760, 1080)
+
+[node name="Hongos2" parent="SueloPintado" instance=ExtResource("a_hongos")]
+position = Vector2(1600, 1080)
+
+[node name="BajoPiso" type="ColorRect" parent="SueloPintado"]
+offset_top = 1232.0
+offset_right = 2400.0
+offset_bottom = 1242.0
+mouse_filter = 2
+color = Color(0.03, 0.024, 0.015, 1)
+
+[node name="Profundo" parent="." instance=ExtResource("a_profundo")]
+scroll_scale = Vector2(0.05, 0.05)
+
+[node name="Lejana" parent="." instance=ExtResource("a_lejana")]
+scroll_scale = Vector2(0.18, 0.18)
+
+[node name="Medio" parent="." instance=ExtResource("a_medio")]
+scroll_scale = Vector2(0.5, 0.5)
+
+[node name="Tira" parent="Medio" instance=ExtResource("a_medio_tira")]
+position = Vector2(-300, 560)
+
+[node name="Piso" parent="Medio" instance=ExtResource("a_medio_piso")]
+offset_top = 826.0
+offset_bottom = 1240.0
+
+[node name="Piezas" parent="Medio" instance=ExtResource("a_medio_b")]
+position = Vector2(0, 830)
+
+[node name="Techo" parent="Medio" instance=ExtResource("a_medio_techo")]
+position = Vector2(0, -40)
+
+[node name="Frente" parent="."]
+scroll_scale = Vector2(1.45, 1.45)
+
+[node name="Raices" parent="Frente" instance=ExtResource("a_frente")]
+position = Vector2(350, -10)
