@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://6gq2j4rsalh4"]
+
+[ext_resource type="PackedScene" uid="uid://dgy2sncgkvcml" path="res://nucleo/enemigo.tscn" id="1_enemigo"]
+[ext_resource type="Resource" uid="uid://cqhfn8xjqq1p1" path="res://contenido/enemigos/cucaracha/cucaracha.tres" id="2_ficha"]
+[ext_resource type="Script" uid="uid://dpmm5t17f6lq3" path="res://contenido/enemigos/dibujo_enemigo.gd" id="3_dibujo"]
+[ext_resource type="Texture2D" uid="uid://cvc0uvpijjcun" path="res://contenido/enemigos/cucaracha/arte/cucaracha_recuperarse.png" id="4_recuperarse"]
+[ext_resource type="Texture2D" uid="uid://cbk54qk4g4xlj" path="res://contenido/enemigos/cucaracha/arte/cucaracha_golpe.png" id="5_golpe"]
+[ext_resource type="Texture2D" uid="uid://d0esftcwxfmwc" path="res://contenido/enemigos/cucaracha/arte/cucaracha_muerte.png" id="6_muerte"]
+
+[sub_resource type="SpriteFrames" id="cuadros"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_recuperarse")
+}],
+"loop": true,
+"name": &"caminar",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_golpe")
+}],
+"loop": true,
+"name": &"golpe",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_recuperarse")
+}],
+"loop": true,
+"name": &"quieto",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_recuperarse")
+}],
+"loop": true,
+"name": &"recuperarse",
+"speed": 5.0
+}]
+
+[node name="Cucaracha" node_paths=PackedStringArray("animacion") instance=ExtResource("1_enemigo")]
+ficha = ExtResource("2_ficha")
+animacion = NodePath("Dibujo")
+
+[node name="Dibujo" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("cuadros")
+animation = &"quieto"
+centered = false
+offset = Vector2(-65, -98)
+script = ExtResource("3_dibujo")
+muerte = ExtResource("6_muerte")

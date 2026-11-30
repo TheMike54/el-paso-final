@@ -26,7 +26,7 @@ Términos del juego y del proyecto. Las piezas de escena (`FondoTapado`, `LuzSal
 | Impulso | Lanzamiento horizontal sin gravedad (habilidad `impulso`) |
 | Inspiración | Recurso que se gana golpeando enemigos y se gasta en curar y en los poderes. Se pierde al morir |
 | La Celda | Primera zona, el sótano donde empieza el juego |
-| Las Raíces | Segunda zona: ocho salas en caja gris (`raices_1` a `raices_8`), sin arte; cierra con la pantalla de cierre |
+| Las Raíces | Segunda zona: ocho salas con arte (`raices_1` a `raices_8`); cierra con la pantalla de cierre |
 | Mochila | Lo que queda donde moriste con tus PejeCoins; se recupera con el reto de preguntas. Hay una sola: morir con monedas borra la anterior (`nucleo/mochila.gd`). No es la mochila de gis de la página Útiles, donde están los cupos |
 | Modo desarrollador | Configuración, Avanzado: muestra la zona de pruebas y deja saltar cinemáticas |
 | Parry | Parar un ataque enemigo marcado con un ataque propio |

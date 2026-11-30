@@ -1,10 +1,20 @@
 [gd_scene format=3 uid="uid://bqa74fs7dhxr4"]
 
 [ext_resource type="PackedScene" uid="uid://cpuog8152jjfx" path="res://contenido/zonas/raices/sala_raices.tscn" id="0_base"]
-[ext_resource type="PackedScene" uid="uid://cantrdqq1cwy8" path="res://nucleo/puerta.tscn" id="1_puerta"]
-[ext_resource type="PackedScene" uid="uid://dgy2sncgkvcml" path="res://nucleo/enemigo.tscn" id="2_enemigo"]
-[ext_resource type="Resource" uid="uid://cqhfn8xjqq1p1" path="res://contenido/enemigos/cucaracha/cucaracha.tres" id="3_cucaracha"]
-[ext_resource type="PackedScene" uid="uid://cmgjowpy37sen" path="res://nucleo/piezas/foso.tscn" id="4_foso"]
+[ext_resource type="PackedScene" uid="uid://nxamauayucet" path="res://contenido/objetos/raices/fondo_profundo.tscn" id="a_profundo"]
+[ext_resource type="PackedScene" uid="uid://c1upoj6f1acol" path="res://contenido/objetos/raices/fondo_lejana.tscn" id="a_lejana"]
+[ext_resource type="PackedScene" uid="uid://cbk357h537ccp" path="res://contenido/objetos/raices/fondo_medio.tscn" id="a_medio"]
+[ext_resource type="PackedScene" uid="uid://2pgpj0crrwhk" path="res://contenido/objetos/raices/medio_tira.tscn" id="a_medio_tira"]
+[ext_resource type="PackedScene" uid="uid://c0psee4om45h5" path="res://contenido/objetos/raices/medio_piso.tscn" id="a_medio_piso"]
+[ext_resource type="PackedScene" uid="uid://odqhbembrhrk" path="res://contenido/objetos/raices/pasillo_derecha.tscn" id="a_pasillo_derecha"]
+[ext_resource type="PackedScene" uid="uid://dl2iw5tivkanh" path="res://contenido/objetos/raices/medio_a.tscn" id="a_medio_a"]
+[ext_resource type="PackedScene" uid="uid://dkquh8usr3usj" path="res://contenido/objetos/raices/medio_techo.tscn" id="a_medio_techo"]
+[ext_resource type="PackedScene" uid="uid://dovt8unj3pthh" path="res://contenido/objetos/raices/frente_raices.tscn" id="a_frente"]
+[ext_resource type="PackedScene" uid="uid://bes1lwln3jfsq" path="res://contenido/objetos/raices/superficie.tscn" id="a_superficie"]
+[ext_resource type="PackedScene" uid="uid://5em5qhvvcjge" path="res://contenido/objetos/raices/hongos_luz.tscn" id="a_hongos"]
+[ext_resource type="PackedScene" uid="uid://6gq2j4rsalh4" path="res://contenido/enemigos/cucaracha/cucaracha.tscn" id="e_cucaracha"]
+[ext_resource type="PackedScene" uid="uid://ogtm5hwj4xoc" path="res://contenido/objetos/raices/pasillo.tscn" id="1_puerta"]
+[ext_resource type="PackedScene" uid="uid://bad1aa7jhmc83" path="res://contenido/objetos/raices/foso_raices.tscn" id="4_foso"]
 
 [sub_resource type="RectangleShape2D" id="forma_SueloIzquierda"]
 size = Vector2(1500, 80)
@@ -45,7 +55,9 @@ offset_top = -40
 offset_right = 750
 offset_bottom = 40
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
+
+[node name="Superficie" parent="Terreno/SueloIzquierda/Dibujo" instance=ExtResource("a_superficie")]
 
 [node name="SueloDerecha" type="StaticBody2D" parent="Terreno"]
 position = Vector2(2645, 600)
@@ -59,7 +71,9 @@ offset_top = -40
 offset_right = 955
 offset_bottom = 40
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
+
+[node name="Superficie" parent="Terreno/SueloDerecha/Dibujo" instance=ExtResource("a_superficie")]
 
 [node name="Techo" type="StaticBody2D" parent="Terreno"]
 position = Vector2(1800, 0)
@@ -73,7 +87,7 @@ offset_top = -40
 offset_right = 1800
 offset_bottom = 40
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
 
 [node name="Bloque" type="StaticBody2D" parent="Terreno"]
 position = Vector2(2300, 490)
@@ -87,7 +101,11 @@ offset_top = -70
 offset_right = 150
 offset_bottom = 70
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
+
+[node name="Superficie" parent="Terreno/Bloque/Dibujo" instance=ExtResource("a_superficie")]
+anchor_bottom = 1.0
+offset_bottom = 0.0
 
 [node name="ParedTrasPuertaIzquierda" type="StaticBody2D" parent="Terreno"]
 position = Vector2(-40, 360)
@@ -104,14 +122,12 @@ shape = SubResource("forma_ParedTrasPuertaDerecha")
 [node name="Foso" parent="Peligros" instance=ExtResource("4_foso")]
 position = Vector2(1595, 560)
 
-[node name="CucarachaA" parent="." instance=ExtResource("2_enemigo")]
+[node name="CucarachaA" parent="." instance=ExtResource("e_cucaracha")]
 position = Vector2(700, 560)
-ficha = ExtResource("3_cucaracha")
 id = &"cucaracha_2a"
 
-[node name="CucarachaB" parent="." instance=ExtResource("2_enemigo")]
+[node name="CucarachaB" parent="." instance=ExtResource("e_cucaracha")]
 position = Vector2(2700, 560)
-ficha = ExtResource("3_cucaracha")
 id = &"cucaracha_2b"
 
 [node name="PuertaIzquierda" parent="." instance=ExtResource("1_puerta")]
@@ -121,9 +137,42 @@ sala_destino = "raices_1"
 puerta_destino = &"derecha"
 llegada = Vector2(64, 0)
 
-[node name="PuertaDerecha" parent="." instance=ExtResource("1_puerta")]
+[node name="PuertaDerecha" parent="." instance=ExtResource("a_pasillo_derecha")]
 position = Vector2(3530, 560)
 id = &"derecha"
 sala_destino = "raices_3"
 puerta_destino = &"izquierda"
 llegada = Vector2(-64, 0)
+
+[node name="Hongos1" parent="SueloPintado" instance=ExtResource("a_hongos")]
+position = Vector2(1000, 560)
+
+[node name="Hongos2" parent="SueloPintado" instance=ExtResource("a_hongos")]
+position = Vector2(2800, 560)
+
+[node name="BajoPiso" type="ColorRect" parent="SueloPintado"]
+offset_top = 712.0
+offset_right = 3600.0
+offset_bottom = 722.0
+mouse_filter = 2
+color = Color(0.03, 0.024, 0.015, 1)
+
+[node name="Profundo" parent="." instance=ExtResource("a_profundo")]
+
+[node name="Lejana" parent="." instance=ExtResource("a_lejana")]
+scroll_offset = Vector2(-900, 0)
+
+[node name="Medio" parent="." instance=ExtResource("a_medio")]
+
+[node name="Tira" parent="Medio" instance=ExtResource("a_medio_tira")]
+
+[node name="Piso" parent="Medio" instance=ExtResource("a_medio_piso")]
+
+[node name="Piezas" parent="Medio" instance=ExtResource("a_medio_a")]
+position = Vector2(100, 570)
+
+[node name="Techo" parent="Medio" instance=ExtResource("a_medio_techo")]
+position = Vector2(60, -40)
+
+[node name="Raices" parent="Frente" instance=ExtResource("a_frente")]
+position = Vector2(0, -10)

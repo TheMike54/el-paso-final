@@ -3,3 +3,9 @@ valor /root/Partida banco banco_celda_1
 valor Jugador descansando true
 valor MusicaBanco dentro true
 senal /root/Eventos partida_guardada 1
+# El pizarron «Descansa aqui» (AvisoDescansar) esta a la vista junto al banco y se da por hecho al sentarse.
+en 466 valor AvisoDescansar alfa 1 0.05
+en 466 valor AvisoDescansar hecha false
+valor AvisoDescansar hecha true
+# Una vez por partida (AvisoAccion.Modo.UNA_VEZ).
+valor AvisoDescansar modo 0

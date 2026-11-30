@@ -8,7 +8,8 @@ el `contenido/CLAUDE.md`. Antes de escribir el `.gd`, las skills `gdscript4` y `
 1. Elegir un id estable para el tipo (`StringName`): es el que emite `Eventos.enemigo_vencido`. Cada ejemplar en la
    sala lleva además su propio `id`, único dentro de la sala.
 2. Carpeta del tipo: `contenido/enemigos/<id>/`, con la ficha y el script juntos (`contenido/CLAUDE.md`, «Dónde va
-   cada cosa»), no dentro de la carpeta de la zona. La carpeta se crea con el primer enemigo del juego; los de prueba
+   cada cosa»), no dentro de la carpeta de la zona. Modelos: `contenido/enemigos/polilla/`, `cucaracha/`
+   y `hongo_escupidor/`; con arte lleva además `arte/` y la escena `<id>.tscn` (paso 6). Los de prueba
    viven en `herramientas/salas/`.
 3. Escribir el comportamiento: un script que hereda de `ComportamientoEnemigo` (`nucleo/comportamiento_enemigo.gd`)
    y sobrescribe `actuar()`, que corre cada tick fuera del congelado. Para moverse y atacar usa las ayudas de la
@@ -40,7 +41,10 @@ el `contenido/CLAUDE.md`. Antes de escribir el `.gd`, las skills `gdscript4` y `
    script tenga su `.gd.uid`.
 5. Elegir la reaparición: `AL_VOLVER_A_ENTRAR` (débil) o `AL_DESCANSAR` (fuerte: queda vencido hasta descansar en un
    banco o morir). Elegir según cuándo debe volver: al entrar de nuevo para uno común; al descansar o morir para uno fuerte. Ejemplos: `enemigo_debil.tres` y `enemigo_fuerte.tres` en `herramientas/salas/fichas/`.
-6. Ponerlo en la sala: una instancia de `nucleo/enemigo.tscn`, hija directa de la raíz, con `ficha` e `id`
+6. Con arte, crear `contenido/enemigos/<id>/<id>.tscn`, heredada de `nucleo/enemigo.tscn`, con su ficha y un
+   `AnimatedSprite2D` con `contenido/enemigos/dibujo_enemigo.gd` (modelo: `contenido/enemigos/polilla/polilla.tscn`); la
+   sala del juego la instancia como hija directa de la raíz y pone solo el `id`. Sin arte o en una sala de prueba: una
+   instancia de `nucleo/enemigo.tscn`, hija directa de la raíz, con `ficha` e `id`
    asignados (modelo: nodos `Debil` y `Fuerte` de `herramientas/salas/sala_enemigos.tscn`; `Debil` hereda la escena con arte, `enemigo_debil_arte.tscn`). Sin ficha o sin id, el
    enemigo imprime un `push_error` al aparecer. Sin comportamiento, se queda quieto. Nodo, de `sala_enemigos.tscn`:
 

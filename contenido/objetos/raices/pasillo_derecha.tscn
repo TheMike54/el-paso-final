@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://odqhbembrhrk"]
+
+[ext_resource type="PackedScene" uid="uid://ogtm5hwj4xoc" path="res://contenido/objetos/raices/pasillo.tscn" id="1_pasillo"]
+
+[node name="PasilloDerecha" instance=ExtResource("1_pasillo")]
+
+[node name="Arte" parent="."]
+position = Vector2(-56, -1400)
+flip_h = true

@@ -60,7 +60,7 @@ que se decide mirando.
 
 - Capas: la misma escalera en todas las salas con fondo, `scroll_scale.x` y `z_index`: profundo 0,05 (−100), lejana
   0,18 (−90), media 0,5 (−80), el plano de juego a 1, la niebla 1,1 (15) y el frente 1,45 (20). Más lejos, más lento
-  (`tutorials/2d/2d_parallax.rst:35-39`). En una sala con desplazamiento vertical (`celda_2` a `celda_4`), cada capa
+  (`tutorials/2d/2d_parallax.rst:35-39`). En una sala con desplazamiento vertical (`celda_2` a `celda_4`; `raices_1`, `raices_3`, `raices_4`, `raices_6` y `raices_8`), cada capa
   lleva `scroll_scale.y` igual a su x: el frente (1,45; 1,45), la niebla (1,1; 1,1) y los fondos con su valor en los
   dos ejes (`classes/class_parallax2d.rst:22`). Las capas de fondo se exportan reducidas («Recursos», receta del
   arte).
@@ -127,11 +127,13 @@ que se decide mirando.
   literales): la luz de tubo (raíz `LuzSala`, con su imagen apagada en z −20 y la encendida en z 11, absolutas con
   `z_as_relative = false`), el polvo del tubo (raíz `CPUParticles2D` en z 12 absoluto, aparte de la luz para que
   el panel de pruebas apague por separado luces y partículas), las puertas con arte (escenas heredadas de `nucleo/puerta.tscn`: el arte como hijo
-  apaga el rectángulo provisional), los peligros (raíz `DanoContacto` o el foso con su fondo sólido: `nucleo/piezas/foso.tscn` es la pieza genérica —`Dibujo` sin textura, `Peligro` y `Fondo`— y `contenido/objetos/celda/foso_varillas.tscn` hereda de ella con su textura), los colgantes del
+  apaga el rectángulo provisional), los peligros (raíz `DanoContacto` o el foso con su fondo sólido: `nucleo/piezas/foso.tscn` es la pieza genérica —`Dibujo` sin textura, `Peligro` y `Fondo`— y `contenido/objetos/celda/foso_varillas.tscn` hereda de ella con su textura y `contenido/objetos/raices/foso_raices.tscn` con una sombra en degradado), los colgantes del
   frente (`colgante_frente.tscn`, raíz `Colgante` con `use_parent_material`), los avisos con arte propio
-  (`pizarron_patas.tscn`, raíz `AvisoAccion` con el dibujo como hijo `Sprite2D`, que apaga el pizarrón gris) y las capas de
+  (`pizarron_patas.tscn` y, en Las Raíces, `pizarron_raices.tscn`, raíz `AvisoAccion` con el dibujo como hijo `Sprite2D`, que apaga el pizarrón gris) y las capas de
   fondo (raíz `Parallax2D`: la sala les cuelga sus trozos y cambia solo la raíz). Una sala nunca abre los hijos de
   una pieza («Editable Children»): lo que cambia por sala es una propiedad de la raíz o una pieza aparte.
+  Las de Las Raíces: `pasillo` y `pasillo_derecha` (puertas), `superficie` (suelo), `hongos_luz`, `medio_tira`, `medio_piso`,
+  `medio_a`, `medio_b` y `medio_techo` (trozos de la capa media) y `frente_raices`.
 
 
 ## Mediciones

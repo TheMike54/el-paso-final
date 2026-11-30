@@ -11,7 +11,7 @@ Lo que ya se decidió y por qué, para no volver a discutirlo sin una razón nue
 | Renderer Compatibility en PC y en móvil | Es el más compatible con teléfonos de gama baja |
 | Ninguna textura de más de 2048 px | En gama baja el límite real ronda los 2048 px; lo revisa el validador |
 | Android de 32 y 64 bits (`armeabi-v7a`, `arm64-v8a`) | El teléfono de referencia de gama baja es de 32 bits |
-| Video `.mp4` en el teléfono, `.ogv` solo en PC y guiones | En Android se usa el decodificador del teléfono, sin plugin, a 1080; los `.ogv` son 12,4 MB que allá no se usan |
+| Video `.mp4` en el teléfono, `.ogv` solo en PC y guiones | En Android se usa el decodificador del teléfono, sin plugin, a 1080; los `.ogv` son unos 13 MB que allá no se usan |
 | Dos presets: «Publicacion» sin herramientas y «Desarrollo» con todo y `--print-fps` | Inferido: publicar lo mínimo y medir con lo necesario |
 
 ## Arquitectura

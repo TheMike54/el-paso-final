@@ -32,7 +32,7 @@ ese mismo banco con las mismas vidas y las mismas habilidades.
 | Zonas | Las dos primeras, completas: tres enemigos y raíces con espinas, sin jefe: la primera zona todavía enseña a jugar. La salida de Las Raíces lleva a la pantalla de cierre de la versión |
 | Progresión | La habilidad de impulso, el arma base y dos amuletos en Las Raíces: Patas de Cucaracha y Caparazón de Cucaracha |
 | Sistemas | Cuatro vidas, curación, bancos y guardado, lo perdido al morir (mochila), y un reto de preguntas para recuperar lo perdido al morir; una tienda de PejeCoins, que vende la brújula |
-| Personajes | Un personaje guía que entrega el arma en La Celda y, en Las Raíces, el mapa de esa zona y la pluma del mapa |
+| Personajes | Un personaje guía que entrega el arma en La Celda y, en Las Raíces, los mapas de Las Raíces y de La Celda y la pluma del mapa |
 | Teléfono | Controles táctiles personalizables y modo de bajo detalle para gama baja |
 | Idioma | Solo español |
 | Desarrollo | Zona de pruebas básica: pasillo de mecánicas, arena de jefes y panel de trucos. Viaja también en la versión publicada y aparece con el modo desarrollador (`docs/contrato.md`, «Paquete de publicación») |

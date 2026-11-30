@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://uegrttg1t3ap"]
 
 [ext_resource type="Script" uid="uid://cc7e3c0qv0kdr" path="res://contenido/objetos/raices/salida_cierre.gd" id="1_salida"]
+[ext_resource type="Script" uid="uid://dctc7invor25u" path="res://nucleo/luz_sala.gd" id="2_luz"]
 
 [sub_resource type="RectangleShape2D" id="forma_salida"]
 size = Vector2(40, 160)
@@ -11,3 +12,9 @@ script = ExtResource("1_salida")
 [node name="Forma" type="CollisionShape2D" parent="."]
 position = Vector2(0, -80)
 shape = SubResource("forma_salida")
+
+[node name="Luz" type="Node2D" parent="."]
+position = Vector2(0, -110)
+script = ExtResource("2_luz")
+radio = 200.0
+tinte = Color(1, 0.89411765, 0.5882353, 1)

@@ -68,6 +68,6 @@ skill `funcionalidad` (`.claude/skills/funcionalidad/SKILL.md`); esta receta lo 
 ## Si algo falla
 
 - Un fallo que se parezca a uno anterior: leer `docs/errores/` antes de arreglarlo.
-- Una orden de git rechazada por el hook del repo: `herramientas/CLAUDE.md`, «Reglas» (último punto) explica qué
+- Una orden de git rechazada por el hook del repo: `herramientas/CLAUDE.md`, «Reglas» (punto de `sin-commit.ps1`) explica qué
   frena y `herramientas/probar-sin-commit.ps1` lo prueba.
 - Un guion que falla: formato y condiciones de fallo en `docs/guiones.md`.

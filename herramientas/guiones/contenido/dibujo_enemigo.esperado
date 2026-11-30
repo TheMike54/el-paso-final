@@ -1,0 +1,4 @@
+# Los 33 casos de herramientas/pruebas/prueba_dibujo_enemigo.gd corrieron y ninguno fallo. Cada caso que falla imprime
+# una linea "FALLO dibujo_enemigo: <caso>".
+valor . casos 33
+valor . fallos 0

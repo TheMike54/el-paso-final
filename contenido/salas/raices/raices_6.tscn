@@ -1,11 +1,26 @@
 [gd_scene format=3 uid="uid://yiqtdiffrox8"]
 
 [ext_resource type="PackedScene" uid="uid://cpuog8152jjfx" path="res://contenido/zonas/raices/sala_raices.tscn" id="0_base"]
-[ext_resource type="PackedScene" uid="uid://cantrdqq1cwy8" path="res://nucleo/puerta.tscn" id="p_puerta"]
-[ext_resource type="PackedScene" uid="uid://dgy2sncgkvcml" path="res://nucleo/enemigo.tscn" id="1_enemigo"]
-[ext_resource type="Resource" uid="uid://cqhfn8xjqq1p1" path="res://contenido/enemigos/cucaracha/cucaracha.tres" id="2_cucaracha"]
-[ext_resource type="Resource" uid="uid://x0c4gbjhmp80" path="res://contenido/enemigos/hongo_escupidor/hongo_escupidor.tres" id="3_hongo"]
-[ext_resource type="PackedScene" uid="uid://cmgjowpy37sen" path="res://nucleo/piezas/foso.tscn" id="4_foso"]
+[ext_resource type="PackedScene" uid="uid://nxamauayucet" path="res://contenido/objetos/raices/fondo_profundo.tscn" id="a_profundo"]
+[ext_resource type="PackedScene" uid="uid://c1upoj6f1acol" path="res://contenido/objetos/raices/fondo_lejana.tscn" id="a_lejana"]
+[ext_resource type="PackedScene" uid="uid://cbk357h537ccp" path="res://contenido/objetos/raices/fondo_medio.tscn" id="a_medio"]
+[ext_resource type="CanvasItemMaterial" uid="uid://cbonitpbsi8a6" path="res://nucleo/arte/sin_luz.tres" id="a_sin_luz"]
+[ext_resource type="PackedScene" uid="uid://2pgpj0crrwhk" path="res://contenido/objetos/raices/medio_tira.tscn" id="a_medio_tira"]
+[ext_resource type="PackedScene" uid="uid://c0psee4om45h5" path="res://contenido/objetos/raices/medio_piso.tscn" id="a_medio_piso"]
+[ext_resource type="PackedScene" uid="uid://odqhbembrhrk" path="res://contenido/objetos/raices/pasillo_derecha.tscn" id="a_pasillo_derecha"]
+[ext_resource type="PackedScene" uid="uid://dl2iw5tivkanh" path="res://contenido/objetos/raices/medio_a.tscn" id="a_medio_a"]
+[ext_resource type="PackedScene" uid="uid://dkquh8usr3usj" path="res://contenido/objetos/raices/medio_techo.tscn" id="a_medio_techo"]
+[ext_resource type="PackedScene" uid="uid://dovt8unj3pthh" path="res://contenido/objetos/raices/frente_raices.tscn" id="a_frente"]
+[ext_resource type="PackedScene" uid="uid://bes1lwln3jfsq" path="res://contenido/objetos/raices/superficie.tscn" id="a_superficie"]
+[ext_resource type="PackedScene" uid="uid://5em5qhvvcjge" path="res://contenido/objetos/raices/hongos_luz.tscn" id="a_hongos"]
+[ext_resource type="Texture2D" uid="uid://c0o5c0txq3po6" path="res://contenido/salas/raices/arte/piezas/raices_espinas.png" id="t_espinas"]
+[ext_resource type="Texture2D" uid="uid://c5quchioxom5h" path="res://contenido/salas/raices/arte/piezas/plataforma_vaiven.png" id="t_vaiven"]
+[ext_resource type="Texture2D" uid="uid://cr2stowjkc5p8" path="res://contenido/salas/raices/arte/piezas/techo_rompible_entero.png" id="t_entero"]
+[ext_resource type="Texture2D" uid="uid://0hsfkedvqj34" path="res://contenido/salas/raices/arte/piezas/techo_rompible_roto.png" id="t_roto"]
+[ext_resource type="PackedScene" uid="uid://uwya4pe4ineq" path="res://contenido/enemigos/hongo_escupidor/hongo_escupidor.tscn" id="e_hongo"]
+[ext_resource type="PackedScene" uid="uid://6gq2j4rsalh4" path="res://contenido/enemigos/cucaracha/cucaracha.tscn" id="e_cucaracha"]
+[ext_resource type="PackedScene" uid="uid://ogtm5hwj4xoc" path="res://contenido/objetos/raices/pasillo.tscn" id="p_puerta"]
+[ext_resource type="PackedScene" uid="uid://bad1aa7jhmc83" path="res://contenido/objetos/raices/foso_raices.tscn" id="4_foso"]
 [ext_resource type="Script" uid="uid://jy2tkfmforul" path="res://nucleo/dano_contacto.gd" id="5_dano"]
 [ext_resource type="Script" uid="uid://c2i8bitphouxk" path="res://nucleo/vaiven.gd" id="6_vaiven"]
 [ext_resource type="Script" uid="uid://lsqi1mnvaa8a" path="res://nucleo/muro_rompible.gd" id="7_muro"]
@@ -75,7 +90,7 @@ offset_top = 40.0
 offset_right = 2400.0
 offset_bottom = 360.0
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
 
 [node name="SueloA" type="StaticBody2D" parent="Terreno"]
 position = Vector2(180, 1120)
@@ -89,7 +104,9 @@ offset_top = -40
 offset_right = 180
 offset_bottom = 40
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
+
+[node name="Superficie" parent="Terreno/SueloA/Dibujo" instance=ExtResource("a_superficie")]
 
 [node name="SueloB" type="StaticBody2D" parent="Terreno"]
 position = Vector2(725, 1120)
@@ -103,7 +120,9 @@ offset_top = -40
 offset_right = 175
 offset_bottom = 40
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
+
+[node name="Superficie" parent="Terreno/SueloB/Dibujo" instance=ExtResource("a_superficie")]
 
 [node name="SueloC" type="StaticBody2D" parent="Terreno"]
 position = Vector2(1160, 1120)
@@ -117,7 +136,9 @@ offset_top = -40
 offset_right = 260
 offset_bottom = 40
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
+
+[node name="Superficie" parent="Terreno/SueloC/Dibujo" instance=ExtResource("a_superficie")]
 
 [node name="SueloD" type="StaticBody2D" parent="Terreno"]
 position = Vector2(1680, 1120)
@@ -131,7 +152,9 @@ offset_top = -40
 offset_right = 70
 offset_bottom = 40
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
+
+[node name="Superficie" parent="Terreno/SueloD/Dibujo" instance=ExtResource("a_superficie")]
 
 [node name="Escalon1" type="StaticBody2D" parent="Terreno"]
 position = Vector2(1360, 993.5)
@@ -145,7 +168,9 @@ offset_top = -86.5
 offset_right = 60
 offset_bottom = 86.5
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
+
+[node name="Superficie" parent="Terreno/Escalon1/Dibujo" instance=ExtResource("a_superficie")]
 
 [node name="Escalon2" type="StaticBody2D" parent="Terreno"]
 position = Vector2(1670, 907)
@@ -159,7 +184,9 @@ offset_top = -173
 offset_right = 60
 offset_bottom = 173
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
+
+[node name="Superficie" parent="Terreno/Escalon2/Dibujo" instance=ExtResource("a_superficie")]
 
 [node name="Arriba" type="StaticBody2D" parent="Terreno"]
 position = Vector2(2075, 860.5)
@@ -173,7 +200,9 @@ offset_top = -299.5
 offset_right = 325
 offset_bottom = 299.5
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
+
+[node name="Superficie" parent="Terreno/Arriba/Dibujo" instance=ExtResource("a_superficie")]
 
 [node name="Techo" type="StaticBody2D" parent="Terreno"]
 position = Vector2(1200, 0)
@@ -187,7 +216,7 @@ offset_top = -40
 offset_right = 1200
 offset_bottom = 40
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
 
 [node name="ParedOculto" type="StaticBody2D" parent="Terreno"]
 position = Vector2(2070, 240)
@@ -201,7 +230,7 @@ offset_top = -160
 offset_right = 20
 offset_bottom = 160
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
 
 [node name="LabioOculto" type="StaticBody2D" parent="Terreno"]
 position = Vector2(2100, 380)
@@ -215,7 +244,7 @@ offset_top = -20
 offset_right = 10
 offset_bottom = 20
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
 
 [node name="SueloOculto" type="StaticBody2D" parent="Terreno"]
 position = Vector2(2335, 380)
@@ -229,7 +258,7 @@ offset_top = -20
 offset_right = 65
 offset_bottom = 20
 mouse_filter = 2
-color = Color(0.3, 0.3, 0.32, 1)
+color = Color(0.055, 0.043, 0.027, 1)
 
 [node name="ParedTrasPuertaIzquierda" type="StaticBody2D" parent="Terreno"]
 position = Vector2(-40, 620)
@@ -243,22 +272,24 @@ position = Vector2(2440, 620)
 [node name="Forma" type="CollisionShape2D" parent="Terreno/ParedTrasPuertaDerecha"]
 shape = SubResource("forma_ParedTrasPuertaDerecha")
 
-[node name="TechoOculto" type="StaticBody2D" parent="Terreno" node_paths=PackedStringArray("tapas")]
+[node name="OrillasRotas" type="Sprite2D" parent="Terreno"]
+position = Vector2(2190, 380)
+texture = ExtResource("t_roto")
+
+[node name="TechoOculto" type="StaticBody2D" parent="Terreno" node_paths=PackedStringArray("tapas", "descubre")]
 position = Vector2(2190, 380)
 script = ExtResource("7_muro")
 id = "techo_oculto"
 tapas = [NodePath("../../Encima/Tapa")]
+descubre = [NodePath("../OrillasRotas")]
 
 [node name="Forma" type="CollisionShape2D" parent="Terreno/TechoOculto"]
 shape = SubResource("forma_techo_oculto")
 
-[node name="Dibujo" type="ColorRect" parent="Terreno/TechoOculto"]
-offset_left = -80.0
-offset_top = -20.0
-offset_right = 80.0
-offset_bottom = 20.0
-mouse_filter = 2
-color = Color(0.45, 0.42, 0.4, 1)
+[node name="Dibujo" type="Sprite2D" parent="Terreno/TechoOculto"]
+position = Vector2(-80, -20)
+texture = ExtResource("t_entero")
+centered = false
 
 [node name="Foso1" parent="Peligros" instance=ExtResource("4_foso")]
 position = Vector2(455, 1080)
@@ -275,12 +306,11 @@ peligro = true
 position = Vector2(0, -20)
 shape = SubResource("forma_espinas")
 
-[node name="Dibujo" type="ColorRect" parent="Peligros/RaicesEspinas"]
-offset_left = -200.0
-offset_top = -40.0
-offset_right = 200.0
-mouse_filter = 2
-color = Color(0.372549, 0.878431, 0.784314, 1)
+[node name="Dibujo" type="Sprite2D" parent="Peligros/RaicesEspinas"]
+material = ExtResource("a_sin_luz")
+position = Vector2(-200, -52)
+texture = ExtResource("t_espinas")
+centered = false
 
 [node name="Vaiven" type="AnimatableBody2D" parent="."]
 position = Vector2(980, 960)
@@ -293,12 +323,10 @@ ticks_espera = 40
 position = Vector2(0, 10)
 shape = SubResource("forma_vaiven")
 
-[node name="Dibujo" type="ColorRect" parent="Vaiven"]
-offset_left = -80.0
-offset_right = 80.0
-offset_bottom = 20.0
-mouse_filter = 2
-color = Color(0.45, 0.45, 0.5, 1)
+[node name="Dibujo" type="Sprite2D" parent="Vaiven"]
+position = Vector2(-80, -2)
+texture = ExtResource("t_vaiven")
+centered = false
 
 [node name="PuertaIzquierda" parent="." instance=ExtResource("p_puerta")]
 position = Vector2(70, 1080)
@@ -307,21 +335,19 @@ sala_destino = "raices_5"
 puerta_destino = &"derecha"
 llegada = Vector2(64, 0)
 
-[node name="PuertaDerecha" parent="." instance=ExtResource("p_puerta")]
+[node name="PuertaDerecha" parent="." instance=ExtResource("a_pasillo_derecha")]
 position = Vector2(2330, 560)
 id = &"derecha"
 sala_destino = "raices_7"
 puerta_destino = &"izquierda"
 llegada = Vector2(-64, 0)
 
-[node name="CucarachaA" parent="." instance=ExtResource("1_enemigo")]
+[node name="CucarachaA" parent="." instance=ExtResource("e_cucaracha")]
 position = Vector2(720, 1080)
-ficha = ExtResource("2_cucaracha")
 id = &"cucaracha_a"
 
-[node name="HongoA" parent="." instance=ExtResource("1_enemigo")]
+[node name="HongoA" parent="." instance=ExtResource("e_hongo")]
 position = Vector2(2000, 561)
-ficha = ExtResource("3_hongo")
 id = &"hongo_a"
 
 [node name="Caparazon" parent="." instance=ExtResource("8_amuleto")]
@@ -332,3 +358,61 @@ amuleto = &"caparazon_cucaracha"
 [node name="Coleccionable" parent="." instance=ExtResource("9_coleccionable")]
 position = Vector2(2370, 360)
 id = "coleccionable_raices_6"
+
+[node name="Hongos1" parent="SueloPintado" instance=ExtResource("a_hongos")]
+position = Vector2(320, 1080)
+
+[node name="Hongos2" parent="SueloPintado" instance=ExtResource("a_hongos")]
+position = Vector2(1840, 561)
+
+[node name="BajoArriba" type="ColorRect" parent="SueloPintado"]
+offset_left = 1750.0
+offset_top = 1150.0
+offset_right = 2400.0
+offset_bottom = 1242.0
+mouse_filter = 2
+color = Color(0.055, 0.043, 0.027, 1)
+
+[node name="BajoPiso" type="ColorRect" parent="SueloPintado"]
+offset_top = 1232.0
+offset_right = 2400.0
+offset_bottom = 1242.0
+mouse_filter = 2
+color = Color(0.03, 0.024, 0.015, 1)
+
+[node name="FondoOculto" type="ColorRect" parent="Juego"]
+offset_left = 2090.0
+offset_top = 40.0
+offset_right = 2400.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(0.1, 0.08, 0.055, 1)
+
+[node name="Profundo" parent="." instance=ExtResource("a_profundo")]
+scroll_scale = Vector2(0.05, 0.05)
+
+[node name="Lejana" parent="." instance=ExtResource("a_lejana")]
+scroll_scale = Vector2(0.18, 0.18)
+scroll_offset = Vector2(-1350, 0)
+
+[node name="Medio" parent="." instance=ExtResource("a_medio")]
+scroll_scale = Vector2(0.5, 0.5)
+
+[node name="Tira" parent="Medio" instance=ExtResource("a_medio_tira")]
+position = Vector2(-450, 560)
+
+[node name="Piso" parent="Medio" instance=ExtResource("a_medio_piso")]
+offset_top = 826.0
+offset_bottom = 1240.0
+
+[node name="Piezas" parent="Medio" instance=ExtResource("a_medio_a")]
+position = Vector2(0, 830)
+
+[node name="Techo" parent="Medio" instance=ExtResource("a_medio_techo")]
+position = Vector2(-60, -40)
+
+[node name="Frente" parent="."]
+scroll_scale = Vector2(1.45, 1.45)
+
+[node name="Raices" parent="Frente" instance=ExtResource("a_frente")]
+position = Vector2(-130, -10)

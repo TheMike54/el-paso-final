@@ -33,6 +33,11 @@ func datos_por_omision() -> DatosComportamiento:
 
 
 func actuar() -> void:
+	# Bajo tierra no se ve: enterrada y avisando no piden dibujo.
+	if estado == Estado.CAMINANDO:
+		enemigo.animar(&"caminar")
+	elif estado == Estado.RECUPERANDO:
+		enemigo.animar(&"recuperarse")
 	match estado:
 		Estado.CAMINANDO:
 			_caminar()

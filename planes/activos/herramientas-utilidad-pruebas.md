@@ -19,7 +19,7 @@ frena la publicación.
 5. Un caso que cambie el dispositivo con el árbol pausado y compruebe que el `IconoBoton` de un menú se pone al día.
 6. `MenuTienda`, `MenuEstaciones` y `CobroEstacion` liberados sin `cerrar()` quedan en `paused` y el HUD en ALWAYS. Hoy nada
    lo dispara; una salida en `_exit_tree` lo cerraría. Es código del juego: lleva su guion.
-7. El borrado de `Partida.RUTA_PRUEBAS` (`user://prueba_partida.json`) en cada corrida: lo hace `_restaurar_partida` en las diez
+7. El borrado de `Partida.RUTA_PRUEBAS` (`user://prueba_partida.json`) en cada corrida: lo hace `_restaurar_partida` en las once
    pruebas que llaman a `_aislar_partida()` sin ruta. Ver si hace falta en todas.
 
 Cada fallo de una prueba durante el trabajo se anota en este plan.

@@ -6,7 +6,7 @@ El juego de principio a fin tal como está el 2-nov-2026 (Las Raíces, la pausa 
 
 ## Hecho: lo que se juega hoy
 
-Hoy la campaña tiene dos zonas: La Celda, con cinco salas y sin enemigos, y Las Raíces, con ocho salas en caja gris (puesto al día el 21-nov-2026). Termina en la salida de `raices_8`, que lleva a la pantalla de cierre.
+Hoy la campaña tiene dos zonas: La Celda, con cinco salas y sin enemigos, y Las Raíces, con ocho salas (arte puesto el 30-nov-2026). Termina en la salida de `raices_8`, que lleva a la pantalla de cierre.
 
 ### Entrada
 
@@ -26,7 +26,7 @@ El orden natural es 1, 2, 3 y 4; la sala 5 es opcional y cuelga de la 2.
 
 | Sala | Qué hay | Qué enseña | Salidas |
 |---|---|---|---|
-| `celda_1` | Foso de varillas y grieta, que quitan una vida y devuelven al suelo firme; banco `banco_celda_1`, donde suena el tema del menú; aviso de salto largo | Moverse, saltar, guardar | Puerta derecha a la sala 2, con pizarrón «Entrar» |
+| `celda_1` | Foso de varillas y grieta, que quitan una vida y devuelven al suelo firme; banco `banco_celda_1`, donde suena el tema del menú, con un pizarrón «Descansa aquí» que sale una vez por partida; aviso de salto largo | Moverse, saltar, guardar | Puerta derecha a la sala 2, con pizarrón «Entrar» |
 | `celda_2` | Dos fosos de varillas y cables pelados, que no se cruzan por el piso. La ruta va por escombros, columna rota, lámpara de una vía, plataforma que va y viene y elevador. PejeCoins sueltas | Plataformas y lectura del peligro | Izquierda a la 1, derecha a la 3, hueco del techo a la 5 |
 | `celda_5` | Pasillo de arriba: foso de varillas y aspas, que golpean con retroceso y no devuelven a un punto seguro. PejeCoins en repisa y un Azulito junto a la pared izquierda | Premio por explorar | Hueco del piso, cae sobre el elevador de la 2 |
 | `celda_3` | El Eterno, pilas y raíces que se cortan, aviso de atacar. Nicho escondido con un Azulito: se sube por caja, estante, lámpara y ducto, y el plafón se rompe desde abajo con la Pluma | Atacar | Izquierda a la 2, boquete derecho a la 4 |
@@ -35,7 +35,7 @@ El orden natural es 1, 2, 3 y 4; la sala 5 es opcional y cuelga de la 2.
 | `raices_2` | Primeras peleas: dos Cucarachas, un foso y un bloque que se saltan | El primer combate | Izquierda a raices_1, derecha a raices_3 |
 | `raices_3` | Sala vertical con el Eterno, que da los mapas de Las Raíces y de La Celda y la pluma del mapa; banco `banco_raices_3` y una tienda que vende la Brújula en 30 PejeCoins. Se sube por tres bloques sólidos a la cornisa | Guardar, el mapa y la tienda | Izquierda a raices_2, derecha (en la cornisa) a raices_4 |
 | `raices_4` | Sala vertical con una Cucaracha y dos Polillas; se sube por dos bloques al saliente. Sobre el saliente, un techo que se rompe con golpes hacia arriba esconde una repisa con Patas de Cucaracha | Pelear con la Polilla | Izquierda a raices_3, derecha (en el saliente) a raices_5 |
-| `raices_5` a `raices_8` | Segunda mitad de la zona: Hongos escupidores, raíces con espinas y plataforma de vaivén; Caparazón de Cucaracha oculto en `raices_6`; el impulso y un banco en `raices_7`, y dos huecos que lo exigen | Usar el impulso | Encadenadas por sus puertas; la salida de `raices_8` lleva a `contenido/cierre/pantalla_cierre.tscn` |
+| `raices_5` a `raices_8` | Segunda mitad de la zona: Hongos escupidores, raíces con espinas y plataforma de vaivén; Caparazón de Cucaracha oculto en `raices_6`; el impulso y un banco en `raices_7`, y dos huecos que lo exigen. Una Cucaracha en `raices_5` y otra en `raices_6`, PejeCoins en `raices_5`, un Azulito junto a Caparazón de Cucaracha y otro en `raices_8` | Usar el impulso | Encadenadas por sus puertas; la salida de `raices_8` lleva a `contenido/cierre/pantalla_cierre.tscn` |
 
 ### El Eterno y la Pluma
 
@@ -74,11 +74,11 @@ Viven en el núcleo y se prueban en la zona de pruebas, pero ninguna sala de `co
 
 ## Previsto: el resto del camino
 
-Nada de esta parte está construido, salvo Las Raíces y su pantalla de cierre, que ya se juegan en caja gris (arriba); de Las Raíces falta el arte.
+Nada de esta parte está construido, salvo Las Raíces y su pantalla de cierre, que ya se juegan (arriba).
 
 | Tramo | Qué se espera |
 |---|---|
-| Las Raíces | Ya se juega en caja gris (tabla de salas, arriba); falta el arte de sus salas (solo el banco tiene dibujo) y el de sus tres enemigos |
+| Las Raíces | Ya se juega, con arte (tabla de salas, arriba); faltan la caminata de la Cucaracha y el dibujo del objeto del impulso |
 | Salir de Las Raíces | La primera versión cierra con una pantalla propia: «Continuará» y, en chico, «Fin de la primera versión» |
 | Zonas 2 a 5 | Los Drenajes, El Barrio Otaku, La Ciudad Perdida y El Metro: cada una da una habilidad al vencer a su jefe |
 | El Estacionamiento | Sin enemigos: suena el teléfono, tus compañeros te esperan |
@@ -92,6 +92,7 @@ El detalle de cada zona está en `diseno.md`.
 | Tema | Estado |
 |---|---|
 | La Celda con arte en el teléfono de gama baja y en el de pantalla alta | Falta la prueba manual `sala-celda-1-telefono` |
+| Las Raíces (recorrido, arte, Polilla, tienda, banco, zona oculta, música y pantalla de cierre) y los pizarrones de `celda_1` en el teléfono | Faltan sus pruebas manuales: las `*-telefono` en `false` de `contenido/funciones.json` y la fila «Música de Las Raíces» de `docs/pruebas.md` |
 
 ## Diferencias entre lo diseñado y lo construido
 

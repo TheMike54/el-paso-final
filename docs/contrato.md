@@ -331,7 +331,7 @@ preset «Publicacion» de `export_presets.cfg`:
   validador (`validador-pruebas-aparte`).
 - Los videos `.mp4` (`nucleo/video/`, `contenido/cinematicas/`) no los importa Godot: los dos presets los llevan con
   `include_filter="*.mp4"` (ver `ReproductorVideo` en `docs/interfaz.md`, «Componentes de menú»). Los `.ogv` no pasan por el
-  importador (llevan solo su `.uid`) y los dos presets los dejan fuera con `exclude_filter` (son 12,4 MB que en el teléfono no se usan; si H.264 falla, el respaldo es la imagen `.jpg`). En la PC y en los guiones
+  importador (llevan solo su `.uid`) y los dos presets los dejan fuera con `exclude_filter` (son unos 13 MB que en el teléfono no se usan; si H.264 falla, el respaldo es la imagen `.jpg`). En la PC y en los guiones
   sí están.
 - El preset «Desarrollo» lleva todo lo demás (su `exclude_filter` es solo `*.ogv`) y arranca con `--print-fps`; los dos exportan para
   `armeabi-v7a` y `arm64-v8a`.

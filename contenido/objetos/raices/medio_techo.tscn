@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dkquh8usr3usj"]
+
+[ext_resource type="Texture2D" uid="uid://bwu7ifav3k5eq" path="res://contenido/salas/raices/arte/m_raiz_gruesa.png" id="1_gruesa"]
+[ext_resource type="Texture2D" uid="uid://bocpd50a7m34r" path="res://contenido/salas/raices/arte/m_raiz_enredada.png" id="2_enredada"]
+[ext_resource type="Texture2D" uid="uid://c3ncld2wldy8p" path="res://contenido/salas/raices/arte/m_raiz_fina.png" id="3_fina"]
+
+[node name="MedioTecho" type="Node2D"]
+
+[node name="Gruesa" type="Sprite2D" parent="."]
+position = Vector2(220, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("1_gruesa")
+centered = false
+
+[node name="Enredada" type="Sprite2D" parent="."]
+position = Vector2(760, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("2_enredada")
+centered = false
+
+[node name="Fina" type="Sprite2D" parent="."]
+position = Vector2(1130, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("3_fina")
+centered = false
+
+[node name="Gruesa2" type="Sprite2D" parent="."]
+position = Vector2(1560, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("1_gruesa")
+centered = false
+flip_h = true
+
+[node name="Enredada2" type="Sprite2D" parent="."]
+position = Vector2(2050, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("2_enredada")
+centered = false
+flip_h = true

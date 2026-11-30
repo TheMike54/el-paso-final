@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bh7xqb8wg5clo"]
+
+[ext_resource type="Texture2D" uid="uid://b4ldqbkq8humh" path="res://contenido/salas/raices/arte/m_raiz_arco.png" id="1_arco"]
+[ext_resource type="Texture2D" uid="uid://df01i2fckxidk" path="res://contenido/salas/raices/arte/m_hongo.png" id="2_hongo"]
+[ext_resource type="Texture2D" uid="uid://dxquxjt4uxksu" path="res://contenido/salas/raices/arte/m_silla_paleta.png" id="3_silla"]
+[ext_resource type="Texture2D" uid="uid://c6ni0ey7ug6r6" path="res://contenido/salas/raices/arte/m_calculadora.png" id="4_calculadora"]
+[ext_resource type="Texture2D" uid="uid://cjg430fx6uw3" path="res://contenido/salas/raices/arte/m_hongos_racimo.png" id="5_racimo"]
+
+[node name="MedioB" type="Node2D"]
+
+[node name="Arco" type="Sprite2D" parent="."]
+position = Vector2(260, -162)
+scale = Vector2(2, 2)
+texture = ExtResource("1_arco")
+centered = false
+
+[node name="Hongo" type="Sprite2D" parent="."]
+position = Vector2(860, -154)
+scale = Vector2(2, 2)
+texture = ExtResource("2_hongo")
+centered = false
+flip_h = true
+
+[node name="Silla" type="Sprite2D" parent="."]
+position = Vector2(1240, -104)
+scale = Vector2(2, 2)
+texture = ExtResource("3_silla")
+centered = false
+
+[node name="Calculadora" type="Sprite2D" parent="."]
+position = Vector2(1370, -28)
+scale = Vector2(2, 2)
+texture = ExtResource("4_calculadora")
+centered = false
+
+[node name="Racimo" type="Sprite2D" parent="."]
+position = Vector2(1640, -48)
+scale = Vector2(2, 2)
+texture = ExtResource("5_racimo")
+centered = false

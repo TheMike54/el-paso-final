@@ -600,9 +600,17 @@ nota = "Mantén para llegar más lejos"
 punto = Vector2(190, -250)
 pizarron = false
 
+[node name="AvisoDescansar" parent="." instance=ExtResource("72_pizarron_patas")]
+position = Vector2(2700, 560)
+modo = 0
+id = "aviso_descansar"
+texto = "Descansa aquí"
+tamano = Vector2(640, 320)
+
 [node name="AvisoEntrar" parent="." instance=ExtResource("72_pizarron_patas")]
 position = Vector2(4020, 560)
 id = "aviso_entrar"
+tamano = Vector2(640, 320)
 
 [node name="PuertaDerecha" parent="." instance=ExtResource("59_puerta_salon")]
 position = Vector2(4300, 560)
