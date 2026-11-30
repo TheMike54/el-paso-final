@@ -2,7 +2,7 @@ extends "res://herramientas/pruebas/prueba_base.gd"
 # Prueba de los enemigos que se mueven en la sala de enemigos moviles: el caminante no cae de su plataforma, gira
 # en la pared y en la orilla con su pausa y un golpe no lo saca de la orilla; el volador zumba, no ve tras una pared,
 # despierta, respeta su tope, no atraviesa la pared y olvida; el arco cae donde apunta, se detiene en los solidos y
-# se puede parar. Su guion lee "valor . casos" y "valor . fallos".
+# se puede parar; un golpe no saca a nadie por el borde de la sala. Su guion lee "valor . casos" y "valor . fallos".
 const SALA: String = "res://herramientas/salas/sala_enemigos_moviles.tscn"
 
 var _sala: Sala = null
@@ -19,6 +19,7 @@ func _ready() -> void:
 	await _caminantes()
 	await _volador()
 	await _disparos()
+	await _golpe_en_el_borde()
 	_sala.queue_free()
 	_restaurar_partida()
 	_resumen()
@@ -142,6 +143,24 @@ func _disparos() -> void:
 	_sala.add_child(recto)
 	await _esperar(10)
 	_caso("el disparo sin gravedad sigue recto", is_instance_valid(recto) and is_equal_approx(recto.global_position.y, 400.0) and recto.global_position.x < 2500.0)
+
+
+# Por encima de las paredes de la sala nada solido lo detiene: solo el borde. A 20 px de el, con un empuje de 60.
+func _golpe_en_el_borde() -> void:
+	var rectangulo: RectangleShape2D = RectangleShape2D.new()
+	rectangulo.size = Vector2(80.0, 160.0)
+	var forma: CollisionShape2D = CollisionShape2D.new()
+	forma.shape = rectangulo
+	var golpeable: Golpeable = Golpeable.new()
+	golpeable.add_child(forma)
+	var muneco: Node2D = Node2D.new()
+	muneco.add_child(golpeable)
+	muneco.position = Vector2(_sala.limites.end.x - 60.0, _sala.limites.position.y - 500.0)
+	_sala.add_child(muneco)
+	await _esperar(2)
+	golpeable.recibir_golpe(_jugador, 0)
+	await _esperar(10)
+	_caso("el golpe lo lleva hasta el borde de la sala y no lo saca", absf(muneco.global_position.x - (_sala.limites.end.x - 40.0)) < 1.0)
 
 
 # Simula el arco con el mismo paso del tick que ProyectilEnemigo y mira donde cruza la altura del objetivo bajando.

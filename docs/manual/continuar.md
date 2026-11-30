@@ -65,7 +65,7 @@ Alternativa sin empacador: abrir el `SpriteFrames` en el editor y sumar cuadros 
 
 **Del proyecto**
 
-- Guiones intermitentes: `habilidad_caida_en_picada_desde_suelo` y `sala_puerta_b_pared`. Si fallan, se repiten antes de investigar; el log completo del fallo queda en `.godot/guiones-fallidos/` (`docs/errores/2026-11-22-guiones-intermitentes.md`).
+- Guiones que fallaron alguna vez sin causa hallada: `habilidad_caida_en_picada_desde_suelo` y `sala_puerta_b_pared`. No se reproducen (100 de 100 cada uno, 30-nov-2026). Si uno vuelve a fallar, se mira su log en `.godot/guiones-fallidos/` (`docs/errores/2026-11-22-guiones-intermitentes.md`).
 - El código de salida de Godot no sirve: hay que usar `.\herramientas\validar.ps1` y `.\herramientas\correr-guiones.ps1`.
 - Mover o renombrar una escena fuera del editor rompe rutas (`CLAUDE.md`, «Entorno y trampas»).
 - Las pruebas de sensación, táctil y FPS son manuales: ver `docs/pruebas.md`. Varias filas siguen sin marcar en los `funciones.json`.

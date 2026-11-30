@@ -9,6 +9,9 @@ signal cerrado
 ## Encima del juego; compartida con PaginaMarco y con la escena de Pausa.
 const CAPA: int = 20
 
+# Ya se quito la pausa y se aviso: por cerrar() o al salir del arbol.
+var _terminado: bool = false
+
 
 func _ready() -> void:
 	layer = CAPA
@@ -27,6 +30,11 @@ func _notification(que: int) -> void:
 		atras()
 
 
+# Liberado sin cerrar() (con su sala o con quien lo abrio): no deja el juego detenido ni el HUD en modo tienda.
+func _exit_tree() -> void:
+	_terminar()
+
+
 ## Sigue bloqueando la pausa hasta salir del arbol, tambien en el tick de cerrar.
 func bloquea_pausa() -> bool:
 	return true
@@ -40,10 +48,17 @@ func cerrar() -> void:
 	if is_queued_for_deletion():
 		return
 	_antes_de_cerrar()
+	_terminar()
+	queue_free()
+
+
+func _terminar() -> void:
+	if _terminado:
+		return
+	_terminado = true
 	get_tree().paused = false
 	_avisar_cierre()
 	cerrado.emit()
-	queue_free()
 
 
 # Cobro cierra primero la confirmacion; los otros modales no tienen ese paso.

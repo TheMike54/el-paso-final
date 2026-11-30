@@ -1,4 +1,4 @@
-ACTIVO
+ACTIVO (fase A fusionada en #30; faltan la corrida verde de `Release`, #61, y la fase B: las lanza la persona)
 
 # Publicar en Google Play desde GitHub y endurecer el CI
 
@@ -14,7 +14,7 @@ Claude). Lo que sirve se adapta; lo que choca con las reglas del repo no entra:
   subida nunca se corre con una revisión abierta y siempre deja los cambios sin enviar (`changesNotSentForReview`): el
   envío a revisión se hace a mano en Play Console.
 
-## Fase A (esta rama)
+## Fase A (fusionada, #30)
 1. `.github/workflows/release.yml`, solo `workflow_dispatch`:
    - Entradas: `version_code`, `version_name`, `subir`, `track` (`internal`/`alpha`) y `status` (`draft`/`completed`).
    - Job `construir`, en el entorno `firma` (solo `main`):
@@ -51,3 +51,7 @@ Claude). Lo que sirve se adapta; lo que choca con las reglas del repo no entra:
 ## Sin comprobar
 - Que Godot exporte con Gradle en el runner con la configuración del editor escrita a mano.
 - Que la API rechace estados distintos de `draft` mientras la app no esté aprobada (solo reportes de foros).
+
+## Decidido
+- 30-nov-2026: ejecutarlo y cerrarlo. «Hay que cerrar los planes abiertos, que es el herramientas publicar play y el
+  herramientas utilidad pruebas». Sigue abierto: la corrida de `Release` (#61) y la fase B solo las lanza la persona.

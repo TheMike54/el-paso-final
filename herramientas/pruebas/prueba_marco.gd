@@ -3,12 +3,15 @@ extends "res://herramientas/pruebas/prueba_base.gd"
 # flechas laterales (toque, zona de toque, nada bajo ellas y cuatro proporciones con recorte), que cierre
 # con pausa, Atras, Volver y la misma accion sin abrir la pausa, que detenga el juego, tres paginas sin el bloque mapa,
 # que LB o mapa_rapido sostenidos al cerrar no muestren el mapa rapido, la pagina Inventario, la pausa con Configuracion
-# encima y los botones del control. Deja casos y fallos para marco.guion.
+# encima, que salir de la app con una pantalla encima no abra la pausa, que Salir al menu guarde y los botones del
+# control. Deja casos y fallos para marco.guion.
 
 const ESCENA_JUGADOR: PackedScene = preload("res://nucleo/jugador.tscn")
 const ESCENA_PAUSA: PackedScene = preload("res://nucleo/pausa.tscn")
 const MAPA: String = "res://mapa/pantalla_mapa.tscn"
 const RUTA: String = "user://prueba_marco.json"
+# Ticks para que el cambio de escena al menu termine.
+const TICKS_CAMBIO: int = 30
 
 
 # Arma las piezas en el orden de una sala. El ciclo va tambien con los botones de la barra; LB o mapa_rapido, al
@@ -96,6 +99,18 @@ func _ready() -> void:
 	await _presionar(&"mapa")
 	await _presionar(&"volver")
 	_caso("volver (B) lo cierra sin abrir la pausa", not marco.abierta and not pausa.abierta and not get_tree().paused)
+	# Salir de la app con una pantalla encima no abre la pausa detras. Primero el modal: el marco bloquea el tick en que
+	# se cierra.
+	var modal: ModalPausa = ModalPausa.new()
+	add_child(modal)
+	_caso("perder el foco o pasar a segundo plano con un modal abierto no abre la pausa", not _pausa_al_salir_de_la_app(pausa))
+	modal.free()
+	await _presionar(&"inventario")
+	var en_marco: bool = marco.abierta
+	var con_pausa: bool = _pausa_al_salir_de_la_app(pausa)
+	_caso("perder el foco o pasar a segundo plano con el marco abierto lo deja abierto sin abrir la pausa", en_marco and marco.abierta and get_tree().paused and not con_pausa)
+	marco.cerrar()
+	await _esperar(2)
 	var antes: PackedStringArray = _procesados_antes_que(jugador, [pausa] as Array[Node])
 	_caso("el marco y la Pausa van despues del jugador (antes: %s)" % ", ".join(antes), antes.is_empty())
 
@@ -239,8 +254,42 @@ func _ready() -> void:
 	for nodo: Node in [mapa, utiles, amuletos, inventario, marco, pausa, jugador]:
 		nodo.free()
 	get_tree().paused = false
+	await _salir_al_menu()
 	_restaurar_partida()
 	_resumen()
+
+
+# Si la pausa se abre con los avisos que Godot da al perder el foco o pasar a segundo plano; la deja cerrada.
+func _pausa_al_salir_de_la_app(pausa: Pausa) -> bool:
+	var se_abrio: bool = false
+	for que: int in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
+		get_tree().root.propagate_notification(que)
+		if pausa.abierta:
+			se_abrio = true
+			pausa.cerrar()
+	return se_abrio
+
+
+# Salir al menu desde la pausa guarda lo obtenido. La pausa va en la raiz como escena actual para que el cambio de
+# escena la libere a ella y no a esta prueba; al final el menu se suelta y la prueba vuelve a ser la escena actual.
+func _salir_al_menu() -> void:
+	var pausa: Pausa = ESCENA_PAUSA.instantiate() as Pausa
+	get_tree().root.add_child(pausa)
+	get_tree().current_scene = pausa
+	_borrar_archivos(RUTA)
+	Partida.monedas = 77
+	pausa.abrir()
+	await _esperar(2)
+	var sin_guardar: bool = not FileAccess.file_exists(RUTA)
+	(pausa.get_node(^"Panel/Opciones/SalirAlMenu") as Button).pressed.emit()
+	await _esperar(TICKS_CAMBIO)
+	var escena: Node = get_tree().current_scene
+	_caso("Salir al menu quita la pausa y abre el menu", escena is MenuPrincipal and not get_tree().paused)
+	get_tree().current_scene = self
+	if escena != null and escena != self:
+		escena.free()
+	var leida: Guardado.Resultado = Guardado.cargar(RUTA)
+	_caso("pausar no guarda y Salir al menu guarda lo obtenido", sin_guardar and leida.estado == Guardado.Estado.VALIDA and Guardado.entero(leida.partida["monedas"], 0) == 77)
 
 
 # Un toque con el mouse en el centro del control, en coordenadas de la vista: presionar y soltar.

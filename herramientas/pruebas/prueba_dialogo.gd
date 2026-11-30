@@ -2,10 +2,12 @@ extends "res://herramientas/pruebas/prueba_base.gd"
 # Prueba del dialogo: el validador de fichas atrapa cada forma mala; el Npc sube de etapa, entrega una sola vez,
 # repite la ultima y recuerda la etapa en Partida; la caja escribe letra por letra, se completa y avanza con las
 # acciones, recorre las opciones y CANCELAR no cuenta; un golpe corta la charla. Deja casos y fallos para
-# dialogo.guion e imprime el resumen.
+# dialogo.guion e imprime el resumen. Las opciones de las preguntas reales caben en tres proporciones de pantalla.
 
 const ESCENA_SALA: PackedScene = preload("res://herramientas/salas/sala_dialogo.tscn")
 const FICHA_1: FichaDialogo = preload("res://herramientas/salas/fichas/guia_prueba_1.tres")
+const PREGUNTAS: BolsaPreguntas = preload("res://contenido/preguntas_mochila.tres")
+const VENTANAS: Array[Vector2i] = [Vector2i(960, 720), Vector2i(1280, 720), Vector2i(1280, 590)]
 const RUTA: String = "user://prueba_dialogo.json"
 
 var _terminadas: int = 0
@@ -102,6 +104,7 @@ func _ready() -> void:
 	await get_tree().physics_frame
 	_caso("un golpe en el tick que cerraba la caja la cierra sin contar", npc.caja == null and not jugador.hablando and npc.etapa == 0 and _terminadas == 0)
 
+	await _opciones_caben()
 	_cerrar(sala)
 
 
@@ -110,6 +113,38 @@ func _cerrar(sala: Sala) -> void:
 	get_tree().paused = false
 	_restaurar_partida()
 	_resumen()
+
+
+# En cada ventana abre cada pregunta de la mochila: las opciones no salen del ancho de la caja y ninguna corta su texto.
+func _opciones_caben() -> void:
+	var ventana: Vector2i = get_window().size
+	var dentro: bool = true
+	var enteras: bool = true
+	for tamano: Vector2i in VENTANAS:
+		get_window().size = tamano
+		await _esperar_cuadros(2)
+		for pregunta: FichaPregunta in PREGUNTAS.preguntas:
+			var ficha: FichaDialogo = FichaDialogo.new()
+			ficha.lineas = pregunta.lineas_para("", 0)
+			var caja: CajaDialogo = CajaDialogo.new()
+			caja.ficha = ficha
+			add_child(caja)
+			await _esperar_cuadros(2)
+			var fila: HBoxContainer = caja.get_node(^"Raiz/Opciones") as HBoxContainer
+			fila.visible = true
+			await _esperar_cuadros(2)
+			var fondo: Rect2 = (caja.get_node(^"Raiz/Caja") as Control).get_global_rect()
+			for hijo: Node in fila.get_children():
+				var boton: Button = hijo as Button
+				var rect: Rect2 = boton.get_global_rect()
+				dentro = dentro and rect.position.x >= fondo.position.x - 0.5 and rect.end.x <= fondo.end.x + 0.5 and rect.end.y <= fondo.position.y and rect.position.y >= 0.0
+				var margen: Vector2 = boton.get_theme_stylebox(&"normal").get_minimum_size()
+				var texto: Vector2 = boton.get_theme_font(&"font").get_multiline_string_size(boton.text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x - margen.x, boton.get_theme_font_size(&"font_size"))
+				enteras = enteras and texto.x + margen.x <= rect.size.x + 0.5 and texto.y + margen.y <= rect.size.y + 0.5
+			caja.free()
+	get_window().size = ventana
+	_caso("las opciones de cada pregunta de la mochila caben en el ancho de la caja en 4:3, 16:9 y 22:10", dentro)
+	_caso("y ninguna corta su texto", enteras)
 
 
 func _linea(texto: String, opciones: Array[String], destinos: Array[int]) -> LineaDialogo:

@@ -1,7 +1,8 @@
 extends "res://herramientas/pruebas/prueba_base.gd"
 # Prueba de ZonaCamara y de su pila en CamaraJugador: topes (tambien con y negativas), zonas encimadas, una zona que
 # desaparece, la deteccion real del jugador, entrar y salir al instante recien colocada la camara y el lento solo si
-# cambia la zona que manda. Deja casos y fallos para zona_camara.guion; imprime el resumen y solo los que fallan.
+# cambia la zona que manda; tambien el ajuste del temblor. Deja casos y fallos para zona_camara.guion; imprime el
+# resumen y solo los que fallan.
 
 const ESCENA_SALA: PackedScene = preload("res://herramientas/salas/sala_camara.tscn")
 ## Limites amplios, con y negativas, para que la sala no recorte nada cerca del jugador: los topes son de la zona.
@@ -24,6 +25,7 @@ func _ready() -> void:
 	_encimadas(sala, jugador, camara)
 	await _entrar_despues(sala, jugador, camara)
 	await _lento_solo_si_cambia(sala, camara)
+	_temblor_segun_el_ajuste(camara)
 	sala.queue_free()
 	Partida.reiniciar()
 	_resumen()
@@ -208,3 +210,21 @@ func _lento_solo_si_cambia(sala: Sala, camara: CamaraJugador) -> void:
 	_caso("salir de la zona que manda activa el seguimiento lento", camara._ticks_lento == CamaraJugador.TICKS_LENTO)
 	a.free()
 	b.free()
+
+
+# El mismo temblor con el ajuste apagado y encendido: se calcula en los dos (los guiones leen temblor_y), pero solo
+# encendido mueve la vista. Sin esperas: el jugador no avanza el temblor entre medio.
+func _temblor_segun_el_ajuste(camara: CamaraJugador) -> void:
+	var temblor_real: bool = Ajustes.temblor
+	camara.detener_temblor()
+	Ajustes.temblor = false
+	camara.temblar(10, 20.0)
+	camara.avanzar_temblor()
+	_caso("con el ajuste apagado el temblor en curso no mueve la camara", absf(camara.temblor_y) > 1.0
+		and camara.offset == Vector2.ZERO)
+	Ajustes.temblor = true
+	camara.avanzar_temblor()
+	_caso("con el ajuste encendido el temblor en curso mueve la camara", absf(camara.temblor_y) > 1.0
+		and camara.offset.is_equal_approx(Vector2(camara.temblor_x, camara.temblor_y)))
+	camara.detener_temblor()
+	Ajustes.temblor = temblor_real

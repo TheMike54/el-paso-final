@@ -209,7 +209,7 @@ cambio.
 | `mochila_recuperada` | `monto: int` (las PejeCoins devueltas) | `Partida.recuperar_mochila()`, al ganar el reto de la `Mochila` o al interactuar con ella sin bolsa. Autoguarda |
 | `articulo_comprado` | `articulo: ArticuloTienda` | `Tienda.comprar()`, tras cobrar, marcar y entregar; después autoguarda |
 | `tienda_abierta` | — | El `MenuTienda`, al final de su `_ready`, ya con el árbol detenido. La escucha el `Hud`: deja las PejeCoins fijas a la vista y corre en pausa |
-| `tienda_cerrada` | — | El `MenuTienda` al cerrarse (`cerrar()`, una vez), ya quitada la pausa. La escucha el `Hud`: el contador vuelve a su ciclo |
+| `tienda_cerrada` | — | El `MenuTienda` al cerrarse (`cerrar()`, o al liberarse sin cerrar; una vez), ya quitada la pausa. La escucha el `Hud`: el contador vuelve a su ciclo |
 | `viaje_hecho` | `estacion: String` (el id de la estación de llegada) | La `Estacion` de salida, en negro, justo antes de cambiar a la sala de la otra (si ese cambio falla, el `Fundido` emite después `cambio_fallido`). No guarda |
 | `dispositivo_cambiado` | `dispositivo: int` (el nuevo `Mando.Dispositivo`) | `UltimaEntrada`, solo cuando `dispositivo` cambia de verdad (un toque tras otro no la emite). Al arrancar con un control conectado sale antes del primer cuadro. La escucha `IconoBoton` |
 | `ajuste_cambiado` | `clave: StringName` (la de `Ajustes`) | La Configuración, al cambiar cualquier ajuste de sí o no (`Ajustes.CLAVES_SI_NO`), también desde la pausa; se aplican al momento `luces_avanzadas`, `niebla`, `mostrar_fps`, `panel_pruebas`, `ver_hitbox` y `modo_desarrollador` (`Ajustes.MODO_DESARROLLADOR`); `vibracion` y `temblor` no tienen quien la escuche. La escuchan las piezas que dependen de él (`ContadorFps`, `LuzSala`, `Niebla`, el panel de pruebas y ver hitbox). `recursos` no: vale desde la sala siguiente (ver `docs/arte-y-rendimiento.md`, «Recursos») |
@@ -278,7 +278,7 @@ mascara)`: no se fijan en los `.tscn`, así una sala no puede olvidarlas. Así l
 | 2 | `jugador` | El cuerpo del `Jugador` | `escenario` |
 | 3 | `golpeable` | `Golpeable` y `Cortable` | `Golpeable`: ninguna; `Cortable`: `jugador` (se sacude al pasar) |
 | 4 | `danino` | `DanoContacto` y lo que hereda de él (`AtaqueEnemigo`, `ProyectilEnemigo`) | `jugador` |
-| 5 | `interaccion` | `Puerta`, `Banco`, `Coleccionable`, `MonedasSueltas`, `ObjetoHabilidad`, `ObjetoAmuleto`, `ObjetoMapa`, `Npc`, `RetoPreguntas`, `EntregaRecompensas`, `Mochila`, `Tienda`, `Estacion`, `AvisoAccion`, `ZonaCamara`, `RegionMusica` y el interruptor de la brújula | `jugador` |
+| 5 | `interaccion` | `Puerta`, `Banco`, `Coleccionable`, `MonedasSueltas`, `ObjetoHabilidad`, `ObjetoAmuleto`, `ObjetoMapa`, `Npc`, `RetoPreguntas`, `EntregaRecompensas`, `Mochila`, `Tienda`, `Estacion`, `SalidaCierre` (en `contenido/`), `AvisoAccion`, `ZonaCamara`, `RegionMusica` y el interruptor de la brújula | `jugador` |
 | 6 | `ataque_jugador` | El área `Ataque` del jugador y su `Proyectil` | `Ataque`: `golpeable` y `danino` (parry y pogo); `Proyectil`: `golpeable` |
 | 7 | `cuerpo_enemigo` | El cuerpo de cada `Enemigo` (`CharacterBody2D`); nadie lo mira | `escenario` |
 

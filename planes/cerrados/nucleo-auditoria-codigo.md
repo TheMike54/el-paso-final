@@ -1,4 +1,4 @@
-CERRADO (1-nov-2026, por decisión de la persona; el paso 13 pasó a `planes/activos/herramientas-utilidad-pruebas.md`)
+CERRADO (1-nov-2026, por decisión de la persona; el paso 13 pasó a `planes/cerrados/herramientas-utilidad-pruebas.md`)
 
 # Auditoría del código (17-oct-2026) y tandas de arreglos
 

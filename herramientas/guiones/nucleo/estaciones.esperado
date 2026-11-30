@@ -1,4 +1,4 @@
-# Los 35 casos de herramientas/pruebas/prueba_estaciones.gd corrieron y ninguno fallo. Cada caso que falla imprime una
+# Los 37 casos de herramientas/pruebas/prueba_estaciones.gd corrieron y ninguno fallo. Cada caso que falla imprime una
 # linea "FALLO estaciones: <caso>".
-valor . casos 35
+valor . casos 37
 valor . fallos 0

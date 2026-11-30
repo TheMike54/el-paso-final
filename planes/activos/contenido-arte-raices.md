@@ -50,7 +50,7 @@ No entra: la caminata de la Cucaracha, el muro rompible y `suelo_raices` (salier
 - 30-nov-2026, auditoría de la documentación (dos lecturas y su refutación: 28 candidatos, 27 ciertos), decide Claude: se
   corrige lo que el código contradice; las salas dejan de cambiar hijos de piezas (`pasillo_derecha`, `medio_tira` y
   `medio_piso`), porque lo prohíbe `docs/arte-y-rendimiento.md`. Quedan para la persona: las dos filas de
-  `contenido/CLAUDE.md`, las notas de versión (dicen que La Celda tiene enemigos), los acentos de tres comprobaciones de
+  `contenido/CLAUDE.md`, las notas de versión (decían que La Celda tiene enemigos), los acentos de tres comprobaciones de
   `funciones.json`, el material de la `Silla` de `celda_1` y sus dos colgantes del frente (cambian un hijo, de antes).
 - 30-nov-2026, revisión del subagente `revisor`: colisiones, puertas e ids sin cambio; se corrigen el pizarrón de `raices_7`
   (salía de la orilla y tapaba el banco), las líneas en la orilla de las sombras, la sombra de los fosos (del ancho del
@@ -60,4 +60,16 @@ No entra: la caminata de la Cucaracha, el muro rompible y `suelo_raices` (salier
   no sea en el banco (es su contrato); cambiarlo tocaría `nucleo/`.
 - 30-nov-2026: `AvisoDescansar` con `tamano` de 640 para cubrir los dos lados del banco; la zona por omisión alcanza el lado
   por el que llega el guion, así que quitarla no lo hace fallar.
-- 30-nov-2026: el plan sigue activo hasta verlo en el teléfono y medir los FPS (#29): no había teléfono conectado.
+- 30-nov-2026, #72: el pizarrón «Entrar» se queda como está (modo `SIEMPRE`). «¿entrar desaparece después de usarlo? ¿Se queda
+  como está? Yo digo que se quede como está.»
+- 30-nov-2026, misma respuesta: cerrar lo que se pueda cerrar ahora, en esta rama y antes de fusionar #77. «quiero cerrar
+  todos los pendientes que tengamos y que sean, o sea, que sea posible cerrarlos ahorita», «antes de cerrar el número 77.
+  Ahí vamos a hacer los commits de todo»
+- 30-nov-2026, misma respuesta: ejecutar y cerrar `herramientas-publicar-play` y `herramientas-utilidad-pruebas`. «Hay que
+  cerrar los planes abiertos, que es el herramientas publicar play y el herramientas utilidad pruebas»
+- 30-nov-2026, misma respuesta: usar el teléfono conectado (S50), workflows y tanda autónoma, y al final revisar la
+  documentación. «El teléfono ya lo tienes conectado por si lo quieres usar», «te dejo en tanda autónoma», «lanza workflows»
+- 30-nov-2026: el plan sigue activo hasta verlo en el teléfono y medir los FPS (#29): el S50 estuvo conectado hasta las 12:30 con 1 a
+  19 % de batería, sin medir, y a las 16:53 ya no aparecía en adb.
+- 30-nov-2026, decide Claude: las notas de versión dejan de decir que La Celda tiene enemigos (no los tiene). Anunciar Las
+  Raíces en ellas es texto público y espera a la persona.

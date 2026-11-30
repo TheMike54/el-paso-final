@@ -13,6 +13,9 @@
   - `correr-guiones.ps1` completo: `RESUMEN total=241 OK=241 MALOS=0`;
   - en GitHub Actions, ninguna de las últimas 100 corridas falló.
 
+  Medido el 30-nov-2026 con la rama `feature/contenido-arte-raices`: 100 de 100 cada uno, con 9 corridas a la vez en
+  copias con su propio `user://`; y en 19 baterías completas, 18 de ellas 9 a la vez, ninguno de los dos falló.
+
   Leído sin hallar la causa: el arranque del guion en `herramientas/puerto_depuracion.gd` (`_escena_lista` cambia de
   escena una vez y espera a que sea la actual; ni `nucleo/menu.gd` ni `nucleo/arranque.gd` cambian de escena solos) y
   lo que depende del reloj real en `nucleo/` (solo `Sala.cambio_pedido_ms`, que no decide nada, y el temporizador del

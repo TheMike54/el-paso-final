@@ -3,6 +3,10 @@ extends Node
 # "valor . fallos"), imprime solo los que fallan y el resumen, y junta los ayudantes que repiten tres o mas
 # pruebas. Se hereda por ruta y sin class_name: nada fuera de herramientas/ depende de ella.
 
+# Donde guarda una prueba aislada que no pide su propio archivo. No es Partida.RUTA_PRUEBAS: ese es el de la zona de
+# pruebas, y _restaurar_partida borraria la partida de quien la juega en esta maquina.
+const RUTA_AISLADA: String = "user://prueba_aislada.json"
+
 var casos: int = 0
 var fallos: int = 0
 
@@ -158,7 +162,7 @@ func _iconos_en(iconos: Array[IconoBoton], visibles: bool) -> bool:
 
 # Aparta la partida: recuerda la ruta de guardado de Partida, guarda en ruta (un archivo de prueba) y empieza una
 # partida nueva. No borra ruta antes: la prueba que necesita empezar sin archivo lo borra ella.
-func _aislar_partida(ruta: String = Partida.RUTA_PRUEBAS) -> void:
+func _aislar_partida(ruta: String = RUTA_AISLADA) -> void:
 	_ruta_real = Partida.ruta_guardado
 	_ruta_aislada = ruta
 	Partida.ruta_guardado = ruta

@@ -27,15 +27,15 @@ func _partida() -> void:
 	Partida.abrir_estacion(DE_PAGO)
 	Partida.abrir_estacion(DE_PAGO)
 	_caso("abrir_estacion agrega y no repite", Partida.estaciones == ([DE_PAGO] as Array[String]) and Partida.estacion_abierta(DE_PAGO) and not Partida.estacion_abierta(GRATIS))
-	Partida.guardar(Partida.RUTA_PRUEBAS)
+	Partida.guardar(Partida.ruta_guardado)
 	Partida.reiniciar()
-	var leida: Guardado.Resultado = Guardado.cargar(Partida.RUTA_PRUEBAS)
+	var leida: Guardado.Resultado = Guardado.cargar(Partida.ruta_guardado)
 	Partida.desde_diccionario(leida.partida)
 	_caso("el guardado lleva las estaciones", Partida.estacion_abierta(DE_PAGO))
 	var vieja: Dictionary = Partida.a_diccionario()
 	vieja.erase("estaciones")
-	Guardado.guardar(vieja, Partida.RUTA_PRUEBAS)
-	leida = Guardado.cargar(Partida.RUTA_PRUEBAS)
+	Guardado.guardar(vieja, Partida.ruta_guardado)
+	leida = Guardado.cargar(Partida.ruta_guardado)
 	# Guardado.NUEVOS rellena el campo al cargar: la partida leida ya lo trae.
 	var valida: bool = leida.estado == Guardado.Estado.VALIDA and leida.partida.has("estaciones")
 	if valida:
@@ -72,8 +72,14 @@ func _pagar() -> void:
 
 	# El cobro, con las entradas de verdad: pausa el arbol, el foco empieza en Si, Volver, pausa, No y B cancelan sin
 	# cobrar y Si cobra una vez.
+	estacion.abrir_menu()
+	estacion.menu.free()
+	_caso("el menu liberado sin cerrar quita la pausa", not get_tree().paused and estacion.menu == null)
 	Partida.estaciones.clear()
 	Partida.monedas = 80
+	estacion.interactuar(jugador)
+	estacion.cobro.free()
+	_caso("el cobro liberado sin cerrar quita la pausa y no cobra", not get_tree().paused and estacion.cobro == null and Partida.monedas == 80)
 	_poner(jugador, estacion.global_position)
 	await _esperar(30)
 	await _presionar(&"interactuar")

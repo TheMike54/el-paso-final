@@ -1,0 +1,15 @@
+# En la sala de carrera el jugador salta, se impulsa en el aire y usa el doble salto para seguir arriba hasta que
+# pasa la recarga del impulso: el segundo impulso sin tocar el suelo no sale. Ya en el suelo, vuelve a impulsarse.
+escena res://herramientas/salas/sala_carrera.tscn
+habilidad doble_salto
+10 saltar press
+34 impulso press
+35 impulso release
+36 saltar release
+54 saltar press
+84 saltar release
+90 impulso press
+91 impulso release
+160 impulso press
+161 impulso release
+fin 185
