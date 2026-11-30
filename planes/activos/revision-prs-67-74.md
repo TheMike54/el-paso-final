@@ -5,7 +5,8 @@ ACTIVO (escrito y aprobado por la persona el 27 y 28-nov-2026)
 Auditoría de solo lectura de los cuatro PR abiertos el 27-nov-2026 (integración de las cuatro ramas sin commit:
 `OK  VALIDACION archivos=456 fallos=0`, `RESUMEN total=241 OK=241 MALOS=0`; revisión del subagente `revisor`). Ningún
 PR trae código duplicado, muerto ni archivos de más; los arreglos son documentación, un guion y textos de PR. Se hacen
-en la rama de cada PR. Orden de fusión: #67, #68, #69, #74.
+en la rama de cada PR. Orden de fusión: #67, #68, #69, #74, #75 (los
+arreglos de #75 son imágenes).
 
 ## Alcance
 1. #68 (`feature/contenido-capas-raices`): solo el texto del PR (salida de `validar.ps1`, campos de la plantilla,
@@ -26,11 +27,12 @@ en la rama de cada PR. Orden de fusión: #67, #68, #69, #74.
    el final de `contenido/funciones.json` (quedan las dos entradas).
 5. #75 (`design/arte-raices-enemigos-piezas`, agregado el 29-nov): reducir los PNG al tamaño del juego, igualar la
    escala entre cuadros y recortar; `cucaracha_caminar` no se aprueba (el cuerpo sube y baja y las patas no caminan) y
-   se pide otra vez; `docs/uso-de-ia.md` y el texto del PR, con los tamaños finales.
+   se pide otra vez; salen el muro rompible y `suelo_raices` de Las Raíces; `docs/uso-de-ia.md` y el texto del PR, con
+   los tamaños finales.
 
 ## Pendiente de la persona
 - Volumen de Las Raíces (`volumen_musica_db = -10.0`, unos 12 dB por debajo del menú): se decide oyéndolo en el
-  teléfono con el APK de desarrollo de la rama de #74.
+  teléfono con un APK de desarrollo de `main` (#74 ya está fusionado).
 
 ## Decidido
 - 27-nov-2026: auditar los PR antes de fusionarlos, arreglos en la rama de cada PR, el volumen de #74 se decide de
@@ -43,3 +45,6 @@ en la rama de cada PR. Orden de fusión: #67, #68, #69, #74.
   sino y se necesita regenerar no se prueba y se pide q se haga otravez»
 - 29-nov-2026: en #74 se agrega la comprobación del volumen (-10 dB); oírlo en el teléfono queda para después. «lo de
   la musica anadelo y despues loporbare»
+- 29-nov-2026: #75 se fusiona sin la caminata de la Cucaracha, que llega en otro PR. «ya quedo el primero y tomo tus rtecomendaciones del #75»
+- 29-nov-2026: el muro rompible (entero y roto) sale de #75: ninguna sala tiene muro contra qué medirlo. «ya quedo el primero y tomo tus rtecomendaciones del #75»
+- 29-nov-2026: `suelo_raices` de Las Raíces sale de #75: repite el piso de `suelo.png`. «ya quedo el primero y tomo tus rtecomendaciones del #75»
