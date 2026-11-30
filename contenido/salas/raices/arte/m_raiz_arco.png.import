@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfetcyuwar8hd"
-path="res://.godot/imported/muro_rompible_entero.png-7da2ce82f3482b836c32a75ee510531b.ctex"
+uid="uid://b4ldqbkq8humh"
+path="res://.godot/imported/m_raiz_arco.png-0c3eaac1e34bb6954279371acf4e74b3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://contenido/salas/raices/arte/piezas/muro_rompible_entero.png"
-dest_files=["res://.godot/imported/muro_rompible_entero.png-7da2ce82f3482b836c32a75ee510531b.ctex"]
+source_file="res://contenido/salas/raices/arte/m_raiz_arco.png"
+dest_files=["res://.godot/imported/m_raiz_arco.png-0c3eaac1e34bb6954279371acf4e74b3.ctex"]
 
 [params]
 
