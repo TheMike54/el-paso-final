@@ -1312,5 +1312,23 @@
     "que": "En el S50 recien instalado, el primer minuto de raices_2 con la Cucaracha no tiene cuadros de mas de 33 ms (criterio del #57)",
     "comprobacion": "manual: APK de desarrollo instalado con -BorrarPartidas, partida nueva hasta raices_2 y medicion como en #29; la persona confirma que no hay tiron al primer polvo de la Cucaracha",
     "pasa": true
+  },
+  {
+    "id": "dialogo-opciones-largas",
+    "que": "Las opciones largas de una pregunta parten su texto en renglones y la fila no pasa del ancho de la caja en 4:3, 16:9 y 1280x590 (#70)",
+    "comprobacion": "herramientas/guiones/nucleo/dialogo.guion",
+    "pasa": true
+  },
+  {
+    "id": "editor-controles-deslizadores",
+    "que": "En el editor de botones tactiles siempre hay un boton seleccionado (al abrir, Saltar), asi que el deslizador de tamano nunca esta apagado, y los dos deslizadores miden al menos Tema.ALTO_TOQUE (#71)",
+    "comprobacion": "herramientas/guiones/nucleo/controles_configurables.guion",
+    "pasa": true
+  },
+  {
+    "id": "editor-controles-deslizador-telefono",
+    "que": "En un telefono, el deslizador de tamano del editor de botones tactiles se mueve y cambia el boton seleccionado (#71)",
+    "comprobacion": "manual: docs/pruebas.md, Botones configurables, en el telefono con el APK de desarrollo: la persona confirma que el deslizador de tamano se mueve",
+    "pasa": false
   }
 ]

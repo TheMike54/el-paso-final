@@ -14,6 +14,7 @@ const CAPA: int = 12
 const ACCIONES_AVANZAR: Array[StringName] = [&"interactuar", &"saltar", &"atacar"]
 const ALTO_CAJA: float = 200.0
 const ANCHO_MAXIMO: float = 1100.0
+## Ancho de una opcion corta; la larga crece hasta su parte de la fila y despues parte su texto en renglones.
 const ANCHO_OPCION: float = 300.0
 
 ## 2 ticks por letra: 30 letras por segundo.
@@ -110,13 +111,14 @@ func _mostrar_linea(indice: int) -> void:
 	for i: int in range(actual.opciones.size()):
 		var boton: Button = Button.new()
 		boton.text = actual.opciones[i]
-		boton.custom_minimum_size = Vector2(ANCHO_OPCION, Tema.ALTO_TOQUE)
+		boton.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		boton.theme_type_variation = Tema.TARJETA
 		boton.focus_mode = Control.FOCUS_NONE
 		boton.toggle_mode = true
 		boton.pressed.connect(_al_tocar_opcion.bind(i))
 		_opciones.add_child(boton)
 		_botones.append(boton)
+	_acomodar()
 	_elegir(0)
 
 
@@ -177,8 +179,29 @@ func _acomodar() -> void:
 	var ancho: float = minf(area.size.x, ANCHO_MAXIMO)
 	_caja.size = Vector2(ancho, ALTO_CAJA)
 	_caja.position = Vector2(area.position.x + (area.size.x - ancho) / 2.0, area.end.y - ALTO_CAJA)
-	_opciones.size = Vector2(ancho, Tema.ALTO_TOQUE)
-	_opciones.position = _caja.position - Vector2(0.0, Tema.ALTO_TOQUE + Tema.SEPARACION_FILAS)
+	var alto: float = _medir_opciones(ancho)
+	_opciones.size = Vector2(ancho, alto)
+	_opciones.position = _caja.position - Vector2(0.0, alto + Tema.SEPARACION_FILAS)
+
+
+# Da a cada opcion su tamano para que la fila no pase de ancho y devuelve el alto de la fila. Se mide con la fuente
+# porque el alto de un boton que parte su texto no se sabe hasta el siguiente acomodo.
+func _medir_opciones(ancho: float) -> float:
+	var alto: float = Tema.ALTO_TOQUE
+	var tope: float = floorf((ancho - Tema.SEPARACION * (_botones.size() - 1)) / maxi(_botones.size(), 1))
+	var anchos: Array[float] = []
+	for boton: Button in _botones:
+		var fuente: Font = boton.get_theme_font(&"font")
+		var letra: int = boton.get_theme_font_size(&"font_size")
+		var margen: Vector2 = boton.get_theme_stylebox(&"normal").get_minimum_size()
+		var entero: float = ceilf(fuente.get_string_size(boton.text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, letra).x + margen.x) + 1.0
+		var propio: float = clampf(entero, minf(ANCHO_OPCION, tope), tope)
+		anchos.append(propio)
+		var texto: Vector2 = fuente.get_multiline_string_size(boton.text, HORIZONTAL_ALIGNMENT_CENTER, propio - margen.x, letra)
+		alto = maxf(alto, ceilf(texto.y + margen.y))
+	for i: int in range(_botones.size()):
+		_botones[i].custom_minimum_size = Vector2(anchos[i], alto)
+	return alto
 
 
 func _armar() -> void:
