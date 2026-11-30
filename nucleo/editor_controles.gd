@@ -1,8 +1,8 @@
 class_name EditorControles
 extends Control
 # Editor de los botones tactiles, que abre la pausa: tocar un boton lo selecciona y arrastrarlo lo mueve;
-# un deslizador cambia el tamano del seleccionado y otro la opacidad de todos. Trabaja sobre una copia:
-# Listo la guarda en Ajustes y en user://ajustes.json, Cancelar la descarta. Lee el raton, que en el
+# un deslizador cambia el tamano del seleccionado (al abrir, Saltar) y otro la opacidad de todos. Trabaja sobre una
+# copia: Listo la guarda en Ajustes y en user://ajustes.json, Cancelar la descarta. Lee el raton, que en el
 # telefono llega emulado desde el toque, para que tambien se pueda usar en la ventana de la PC.
 
 signal cerrado
@@ -15,8 +15,9 @@ const TEXTO_CONFIRMAR: String = "¿Restaurar? Toca otra vez"
 var ruta_ajustes: String = Ajustes.RUTA
 ## La disposicion que se esta editando. Publica para que la prueba la lea.
 var copia: DisposicionControles = null
-## Boton seleccionado (indice de ControlesTactiles.ACCIONES); -1 si ninguno.
-var seleccion: int = -1
+## Boton seleccionado (indice de ControlesTactiles.ACCIONES). Siempre hay uno: sin el, el deslizador de tamano no
+## hacia nada.
+var seleccion: int = 0
 
 var _area: Rect2 = Rect2()
 var _radio_minimo: float = 0.0
@@ -43,6 +44,7 @@ func _ready() -> void:
 	_tamano.max_value = DisposicionControles.ESCALA_MAXIMA * 100.0
 	_opacidad.min_value = DisposicionControles.OPACIDAD_MINIMA * 100.0
 	_opacidad.max_value = DisposicionControles.OPACIDAD_MAXIMA * 100.0
+	_barra.theme = Tema.crear()
 	_mostrar_valores()
 	_tamano.value_changed.connect(_al_cambiar_tamano)
 	_opacidad.value_changed.connect(_al_cambiar_opacidad)
@@ -141,8 +143,6 @@ func _soltar(posicion: Vector2) -> void:
 
 
 func _al_cambiar_tamano(valor: float) -> void:
-	if seleccion < 0:
-		return
 	copia.fijar_escala(seleccion, valor / 100.0)
 	# Al crecer puede salirse del area: se vuelve a colocar donde esta.
 	copia.colocar(seleccion, copia.centro(seleccion, size), size, _area, _radio_minimo)
@@ -155,8 +155,7 @@ func _al_cambiar_opacidad(valor: float) -> void:
 
 
 func _mostrar_valores() -> void:
-	_tamano.editable = seleccion >= 0
-	_tamano.set_value_no_signal(copia.escalas[seleccion] * 100.0 if seleccion >= 0 else 100.0)
+	_tamano.set_value_no_signal(copia.escalas[seleccion] * 100.0)
 	_opacidad.set_value_no_signal(copia.opacidad * 100.0)
 
 

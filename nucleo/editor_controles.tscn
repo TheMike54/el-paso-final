@@ -21,9 +21,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -400.0
-offset_top = 16.0
+offset_top = 48.0
 offset_right = 400.0
-offset_bottom = 176.0
+offset_bottom = 276.0
 grow_horizontal = 2
 
 [node name="Filas" type="VBoxContainer" parent="Lienzo/Barra"]
@@ -33,7 +33,7 @@ theme_override_constants/separation = 12
 [node name="Deslizadores" type="GridContainer" parent="Lienzo/Barra/Filas"]
 layout_mode = 2
 theme_override_constants/h_separation = 16
-columns = 2
+columns = 4
 
 [node name="EtiquetaTamano" type="Label" parent="Lienzo/Barra/Filas/Deslizadores"]
 layout_mode = 2
@@ -41,9 +41,10 @@ theme_override_font_sizes/font_size = 28
 text = "Tamaño"
 
 [node name="Tamano" type="HSlider" parent="Lienzo/Barra/Filas/Deslizadores"]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 108)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_type_variation = &"BarraAncha"
 step = 5.0
 value = 100.0
 
@@ -53,9 +54,10 @@ theme_override_font_sizes/font_size = 28
 text = "Opacidad"
 
 [node name="Opacidad" type="HSlider" parent="Lienzo/Barra/Filas/Deslizadores"]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 108)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_type_variation = &"BarraAncha"
 step = 5.0
 value = 100.0
 

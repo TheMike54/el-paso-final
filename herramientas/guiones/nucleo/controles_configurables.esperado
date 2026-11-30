@@ -1,4 +1,4 @@
-# Los 37 casos de herramientas/pruebas/prueba_controles_configurables.gd corrieron y ninguno fallo. Cada caso
+# Los 41 casos de herramientas/pruebas/prueba_controles_configurables.gd corrieron y ninguno fallo. Cada caso
 # que falla imprime una linea "FALLO controles_configurables: <caso>".
-valor . casos 37
+valor . casos 41
 valor . fallos 0

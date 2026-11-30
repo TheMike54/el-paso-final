@@ -1,10 +1,9 @@
 # Estado (se sobrescribe; ver `CLAUDE.md`)
 
-## Ahora (23-nov-2026)
+## Ahora (30-nov-2026)
 
-- `main` en `63cd44e`: PR #64 (cierra #54, #55, #57, #58 y #62) y #65 fusionados; APK `dev-2026-11-23` publicado.
-  Las Raíces se recorre en caja gris de `raices_1` a la pantalla de cierre. Rama `fix/mapa-celda` (#63): el Eterno de
-  `raices_3` da también el mapa de La Celda. De Miguel quedan además #53 (espera arte), #56 y #61.
+- `main` en `42f9df0`: #67, #68, #69, #74 y #75 fusionados (arte y música de Las Raíces). Rama `fix/dialogo-y-editor-tactil`
+  (#70 y #71); sigue `feature/contenido-arte-raices` (arte de Las Raíces, #53, con #72 y #73).
 - Sprint 4 (23 al 29-nov): #44 a #58 y #60 a #63 en el tablero. Ian #44 a #47, Vic #48 a #52 y #60, Miguel (lo hace Claude) #53 a #58 y #61 a #63.
 - Workflow `Release` sin corridas (`release-play`); el entorno `play` (fase B) y subir por la API esperan.
 - Google Play: prueba cerrada Alpha desde el 2-nov-2026 (`versionCode` 1, `1e2c94c`); el update (#16) espera; índice: #17.
@@ -28,6 +27,7 @@
 - 22-nov, #57 en la misma tanda, medido en S20 y S50 por adb: «s20 conectado, haz las pruebas q necesites», «s50 conectado tambien».
 - 22-nov, issue nuevo para Miguel (#63, Sprint 4): el mapa no muestra La Celda (nadie da su mapa); la solución, después. «sí eso es, la solucion ya la vere despues d emoemnto solo asigana el issue». 23-nov: el Eterno de `raices_3` da los dos mapas; las partidas que ya hablaron con él no reciben el de La Celda. «sí, el 63, que el eterno de los dos mapas», «adelante».
 - 23-nov, antes de las 10:00, «sí, aplica las dos propuestas»: (1) la skill `rendimiento-gama-baja` dice calentar shaders en el menú, no en el fundido de entrada; (2) el serial del S20 va al `CLAUDE.md` global de Miguel (fuera del repo).
+- 30-nov, #70 y #71 en un PR y #53, #72 y #73 en otro, de seguido y en modo bypass. «sale vamos con dos y adelante». Decide Claude en #71, sin causa confirmada en el teléfono: Saltar seleccionado al abrir, barras anchas y la barra a 48 px del borde, porque la captura del issue no tiene botón elegido y la barra medía 48 px de alto. En #70: partir el texto y no achicar la letra, para que se lea igual.
 
 ## Pruebas manuales pendientes
 - Hechas: `enemigo-cucaracha-telefono` (S21, 13-nov) y `enemigo-hongo-escupidor-telefono` (S20, 15-nov), video en #34 y #35.
@@ -35,7 +35,7 @@
   sin navegador (`creditos-privacidad`).
 - S21: Menús en gis y La Celda en alto (`menus-gis-telefono`, `sala-celda-1-telefono`). Claude, con el S21
   conectado: `video-reproductor` y `recursos-memoria-android`.
-- Dormir en los bancos de `raices_3` y `raices_7` (`docs/pruebas.md`, «Banco de Las Raíces»).
+- Dormir en los bancos de `raices_3` y `raices_7` (`docs/pruebas.md`, «Banco de Las Raíces»). #71: mover el tamaño en un teléfono. Oír «Música de Las Raíces».
 - Menús de pausa (plan cerrado `nucleo-menus-pausa`): flechas del marco, letra de Amuletos, cupos de la mochila, símbolos
   del Inventario y botón de vista del mapa. Las Raíces: «primera mitad», tienda, Polilla y zona oculta de `raices_4`.
 - Con control (Ian, Vic): touchpad, íconos, tienda, estaciones, `aviso-accion-telefono`, Puerta C y cerrar menús con B.
@@ -44,7 +44,7 @@
 
 ## Planes activos
 - `herramientas-publicar-play`: falta la corrida verde de `Release` y la fase B. `herramientas-utilidad-pruebas`: el paso
-  13 de la auditoría del 17-oct.
+  13 de la auditoría del 17-oct. `contenido-arte-raices` (en su rama): falta verlo en el teléfono y los FPS (#29).
 
 ## Siguiente
 - Medición de base (auditoría de nov-2026, pendiente 11): preguntas de si el APK ya está instalado. Meta: 0. Al 15-nov:
